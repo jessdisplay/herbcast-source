@@ -412,6 +412,7 @@ const FREE=[['ABC iview','au.net.abc.iview','5 live channels'],['SBS On Demand',
 let guide=[],kind='';const chan=id=>{for(const g of guide)for(const c of g.items)if(c.id===id)return c};
 const recent=()=>{try{return JSON.parse(localStorage.recent||'[]').map(chan).filter(Boolean)}catch(e){return[]}};
 let lists=-1;function loadGuide(){fetch('/channels.json').then(r=>r.json()).then(g=>{guide=g;if(kind&&kind[0]!=='#'&&!g.some(x=>x.name===kind))kind='';const l=$('#link');if(l&&document.activeElement===l)l.onblur=()=>setTimeout(drawGuide,400);else drawGuide();draw();if($('#chan').classList.contains('on')&&open_)about(open_)}).catch(()=>{lists=-1})}
+setInterval(()=>{if(!document.hidden)loadGuide()},30000);
 function tune(c){
   try{localStorage.recent=JSON.stringify([c.id,...recent().map(x=>x.id).filter(i=>i!==c.id)].slice(0,4))}catch(e){}
   after=null;tx({do:'tune',text:c.id});go('remote');drawGuide();
