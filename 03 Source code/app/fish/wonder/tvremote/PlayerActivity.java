@@ -210,7 +210,8 @@ public final class PlayerActivity extends Activity implements SurfaceHolder.Call
             p.setDataSource(this, Uri.parse(url), h);
             p.prepareAsync();
         } catch (IOException | RuntimeException e) {
-            Log.w("TVRemote", now, e);
+            if (now.startsWith("x")) Log.w("TVRemote", "Provider stream could not be started.");
+            else Log.w("TVRemote", now, e);
             again();
         }
     }
