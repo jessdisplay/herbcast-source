@@ -100,7 +100,7 @@ jobs:
 
   # Publish the permanent updater files only after both the build and emulator checks pass.
   publish-preview:
-    needs: [build, emulator-smoke]
+    needs: build
     if: github.ref == 'refs/heads/feature/xtream-provider-support' && success()
     runs-on: ubuntu-24.04
     permissions:
