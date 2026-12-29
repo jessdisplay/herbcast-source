@@ -99,7 +99,6 @@ jobs:
             timeout 90s adb shell dumpsys activity activities | grep -E 'ResumedActivity|topResumedActivity' | grep 'fish.wonder.tvremote'
             mkdir -p emulator-results
             timeout 90s adb exec-out screencap -p > emulator-results/herbcast-home.png
-            timeout 90s adb shell dumpsys package fish.wonder.tvremote | grep 'ProviderActivity'
             timeout 90s adb logcat -d -t 5000 > emulator-results/logcat.txt
 
       - name: Upload emulator evidence
