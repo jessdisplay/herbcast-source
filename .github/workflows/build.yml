@@ -74,6 +74,10 @@ jobs:
             adb shell dumpsys activity activities | grep -E 'ResumedActivity|topResumedActivity' | grep 'fish.wonder.tvremote'
             mkdir -p emulator-results
             adb exec-out screencap -p > emulator-results/herbcast-home.png
+            adb shell am start -n fish.wonder.tvremote/.ProviderActivity
+            sleep 3
+            adb shell dumpsys activity activities | grep -E 'ResumedActivity|topResumedActivity' | grep 'fish.wonder.tvremote/.ProviderActivity'
+            adb exec-out screencap -p > emulator-results/provider-setup.png
             adb logcat -d -t 5000 > emulator-results/logcat.txt
 
       - name: Upload emulator evidence
