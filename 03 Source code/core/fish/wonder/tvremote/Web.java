@@ -495,6 +495,7 @@ final class Web implements Tv.Listener {
             case "power": go(os, "power", new Work() { public void run() throws Exception { tv.power(text.equals("on")); } }); break;
             case "find": go(os, "find", new Work() { public void run() throws Exception { tv.find(text); } }); break;
             case "watch": watch(c, text.equals("on")); break;
+            case "provider": go(os, "provider", new Work() { public void run() throws Exception { tv.say(tv.show("/.ProviderActivity")); } }); break;
             case "pair": tv.startPairing(); break;
             case "cancel": tv.stopPairing(); break;
             case "clear": tv.clearError(); break;
