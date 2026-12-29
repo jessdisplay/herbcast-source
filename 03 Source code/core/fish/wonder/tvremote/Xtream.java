@@ -83,7 +83,7 @@ final class Xtream {
     }
 
     List<Category> categories() throws IOException, JSONException {
-        JSONArray rows = api("action=get_live_categories").optJSONArray("categories");
+        JSONArray rows = array("action=get_live_categories");
         if (rows == null) throw new IOException("The provider did not return live TV categories.");
         List<Category> out = new ArrayList<>();
         for (int i = 0; i < rows.length(); i++) out.add(new Category(rows.getJSONObject(i)));
@@ -94,7 +94,7 @@ final class Xtream {
         String action = "action=get_live_streams";
         if (categoryId != null && !categoryId.isEmpty())
             action += "&category_id=" + enc(categoryId);
-        JSONArray rows = api(action).optJSONArray("streams");
+        JSONArray rows = array(action);
         if (rows == null) throw new IOException("The provider did not return live TV channels.");
         List<Channel> out = new ArrayList<>();
         for (int i = 0; i < rows.length(); i++) {
@@ -111,6 +111,14 @@ final class Xtream {
     }
 
     private JSONObject api(String action) throws IOException, JSONException {
+        return new JSONObject(request(action));
+    }
+
+    private JSONArray array(String action) throws IOException, JSONException {
+        return new JSONArray(request(action));
+    }
+
+    private String request(String action) throws IOException {
         String q = "username=" + enc(username) + "&password=" + enc(password);
         if (action != null && !action.isEmpty()) q += "&" + action;
         HttpURLConnection c = (HttpURLConnection) new URL(base + "/player_api.php?" + q).openConnection();
@@ -130,21 +138,10 @@ final class Xtream {
                         throw new IOException("Provider response is too large.");
                     out.write(buffer, 0, n);
                 }
-                return new JSONObject(new String(out.toByteArray(), StandardCharsets.UTF_8));
+                return new String(out.toByteArray(), StandardCharsets.UTF_8);
             }
         } finally {
             c.disconnect();
         }
     }
 
-    private static String enc(String s) throws IOException {
-        return URLEncoder.encode(s, "UTF-8");
-    }
-
-    private static String clean(String s, int max) {
-        if (s == null) return "Live channel";
-        String t = s.replaceAll("[\\p{Cntrl}]", "").trim();
-        if (t.isEmpty()) t = "Live channel";
-        return t.length() > max ? t.substring(0, max) : t;
-    }
-}
