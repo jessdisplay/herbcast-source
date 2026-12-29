@@ -1,9 +1,11 @@
-# Herbcast 5.9.1 source
+# Herbcast 5.10 source
 
 Android TV app: a phone remote served from the TV, a channel list, a player and a TV screen.
-App id `fish.wonder.tvremote`, version code 28, min SDK 26, target SDK 28.
+App id `fish.wonder.tvremote`, version code 40, min SDK 26, target SDK 28.
 
-This is the source of the published 5.9.1. A build from this folder gives the same app contents, file for file. Only the signature is missing.
+The app code is the same as 5.9.1. Versions 5.9.3 and 5.9.4 left the TV with a black screen: a stray `\n` in `tv.html` stopped the whole page from running. This branch does not have that code, and the build now refuses pages that cannot run.
+
+Every push builds, signs and tests the app on two Android 11 emulators, one of them Android TV (`.github/workflows/build.yml`, `05 Tests/android`). The pictures and results are on the `test-evidence` branch.
 
 ## Build
 
@@ -18,7 +20,7 @@ bash "03 Source code/build.sh"
 
 The result is `03 Source code/out/Herbcast-unsigned.apk`. If the Android 23 platform is somewhere else, set `ANDROID_JAR` to its `android.jar`.
 
-Versions used for 5.9.1:
+Versions used:
 
 | Tool | Version |
 |---|---|

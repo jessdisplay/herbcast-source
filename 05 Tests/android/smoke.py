@@ -91,9 +91,9 @@ def to_screen(label):
     return a
 # ---- the version that broke
 print("old:", install(OLD, "old").strip()[-120:]); adb("logcat", "-c"); to_screen("old"); time.sleep(20); im = shot("1-old-version"); e = page_errors()
-check("the old version shows the fault: its page has a script error", e, "no error found"); print("   ", (e or [""])[-1][-220:], "| lit", round(lit(im), 4))
+check("the old version shows the fault: a black screen", e or lit(im) < .02, lit(im)); print("   ", (e or [""])[-1][-220:], "| lit", round(lit(im), 4))
 # ---- this build, over it
-r = install(NEW, "new"); print("    Play Protect asked for:", asked); check("installs over the old version, keeping its data", "Success" in r, r[-250:])
+r = install(NEW, "new"); print("    Play Protect asked for:", asked); check("installs over the old version, keeping its data", "Success" in r and "versionCode=40" in sh(f"dumpsys package {APP}"), r[-250:])
 v = re.search(r"versionCode=(\d+).*?\n?.*?versionName=(\S+)", sh(f"dumpsys package {APP}"), re.S); print("   now", v and v.groups())
 adb("logcat", "-c"); check("starts and opens the TV screen", to_screen("new"), top())
 ready = until(lambda: phone(wait=2).get("phase") == "ready", 40); check("the phone side reaches the TV (remote is ready)", ready, phone(wait=3))

@@ -80,7 +80,7 @@ jobs:
           [ -d results ] || exit 0
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
           D="$RUNNER_TEMP/ev"; git clone -q --depth 1 -b test-evidence "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$D" 2>/dev/null || { git init -q -b test-evidence "$D"; git -C "$D" remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; }
-          rm -rf "$D/${{ matrix.name }}"; cp -r results "$D/${{ matrix.name }}"; echo "${{ github.sha }}" > "$D/${{ matrix.name }}/commit.txt"
+          rm -rf "$D/${{ matrix.name }}"; cp -r results "$D/${{ matrix.name }}"; cp app/Herbcast.apk "$D/${{ matrix.name }}/Herbcast-tested.apk"; echo "${{ github.sha }}" > "$D/${{ matrix.name }}/commit.txt"
           cd "$D"; git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
           git add -A; git commit -qm "Test evidence: ${{ matrix.name }}"
           for i in 1 2 3; do git push -q origin test-evidence && break; git pull -q --rebase origin test-evidence; done
