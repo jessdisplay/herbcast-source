@@ -68,8 +68,6 @@ public final class ProviderActivity extends Activity {
         EditText e = new EditText(this);
         e.setSingleLine(true); e.setTextSize(17); e.setTextColor(ink); e.setHintTextColor(0xFF858B96);
         e.setHint(hint); e.setInputType(type);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, dp(56)); p.topMargin = dp(8);
-        ((LinearLayout) ((ScrollView) getWindow().getDecorView().findViewById(android.R.id.content)).getChildAt(0)).addView(e, p);
         return e;
     }
 
