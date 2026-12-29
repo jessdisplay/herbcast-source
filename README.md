@@ -52,6 +52,7 @@ The current scope is live TV categories and live streams. Provider data is encry
 Movies/VOD, series, catch-up, provider EPG and multiple saved provider profiles are not included in this first integration. Real-provider authentication and playback still need a provider account for final verification. See [XTREAM_PROVIDER_SUPPORT.md](03%20Source%20code/XTREAM_PROVIDER_SUPPORT.md) for the implementation and test scope.
 
 The CI workflow builds and signs the APK, then installs it on an Android emulator and checks the app and provider setup screen launch. The TV's phone-remote address is served by the TV itself on the local network (port 8377) and is displayed as a QR code by Herbcast; it is not a permanent public cloud URL.
+After the emulator smoke test passes, CI publishes the signed APK and `deploy/latest.json` on this branch. The TV updater reads that hosted manifest and downloads the matching APK from GitHub. This is the app-update address; the phone remote itself remains TV-local.
 
 ## Folders
 
