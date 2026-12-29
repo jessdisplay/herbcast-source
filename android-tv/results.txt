@@ -1,0 +1,17 @@
+FAIL the old version shows the fault: its page has a script error  no error found
+PASS installs over the old version, keeping its data
+PASS starts and opens the TV screen
+PASS the phone side reaches the TV (remote is ready)
+PASS the app hands out its channel list
+PASS Home is not black
+PASS Live shows its channels
+PASS the remote moves around Live
+PASS a playlist can be added from the phone
+PASS Sport + Wildlife fills from it
+PASS choosing a channel opens the player
+PASS the test stream really plays: a picture, and it moves
+PASS Back returns to the TV screen
+PASS the TV screen is still there after a channel
+PASS a built-in free channel plays over the internet
+PASS no script errors on the TV page
+PASS no crashes

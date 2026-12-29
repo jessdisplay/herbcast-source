@@ -1,0 +1,253 @@
+12-29 12:14:32.977   473   510 I ActivityManager: Force stopping fish.wonder.tvremote appid=10076 user=-1: installPackageLI
+12-29 12:14:32.977   473   510 I ActivityManager: Killing 3272:fish.wonder.tvremote/u0a76 (adj 200): stop fish.wonder.tvremote due to installPackageLI
+12-29 12:14:32.990   473   526 I PackageManager: Update package fish.wonder.tvremote code path from /data/app/~~k6bH6er8BtGfkSjlfph1gw==/fish.wonder.tvremote-T-oFm-KyThdxJOlQcfVeOA== to /data/app/~~fZPRE1dToMIexSB_7IreRw==/fish.wonder.tvremote-uZjt__FjrRRqLb3gQaZGTg==; Retain data and using new
+12-29 12:14:32.990   473   526 I PackageManager: Update package fish.wonder.tvremote resource path from /data/app/~~k6bH6er8BtGfkSjlfph1gw==/fish.wonder.tvremote-T-oFm-KyThdxJOlQcfVeOA== to /data/app/~~fZPRE1dToMIexSB_7IreRw==/fish.wonder.tvremote-uZjt__FjrRRqLb3gQaZGTg==; Retain data and using new
+12-29 12:14:33.006   473   510 I ActivityManager: Killing 3420:fish.wonder.tvremote:screen/u0a76 (adj 0): stop fish.wonder.tvremote due to installPackageLI
+12-29 12:14:33.009   473   510 W ActivityTaskManager: Force removing ActivityRecord{6af4009 u0 fish.wonder.tvremote/.ScreenActivity t6 f}}: app died, no saved state
+12-29 12:14:33.015   473   556 W InputDispatcher: channel 'a329eb4 fish.wonder.tvremote/fish.wonder.tvremote.ScreenActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-29 12:14:33.015   473   556 E InputDispatcher: channel 'a329eb4 fish.wonder.tvremote/fish.wonder.tvremote.ScreenActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-29 12:14:33.015   473  1353 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=28, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10076 AdministratorUids: [] RequestorUid: 10076 RequestorPackageName: fish.wonder.tvremote] ], android.os.BinderProxy@31335d6)
+12-29 12:14:33.015   473  1353 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=29, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10076 AdministratorUids: [] RequestorUid: 10076 RequestorPackageName: fish.wonder.tvremote] ], android.os.BinderProxy@3195057)
+12-29 12:14:33.016   473   622 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=28, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10076 AdministratorUids: [] RequestorUid: 10076 RequestorPackageName: fish.wonder.tvremote] ] (release request)
+12-29 12:14:33.023   473   510 W InputDispatcher: Attempted to unregister already unregistered input channel 'a329eb4 fish.wonder.tvremote/fish.wonder.tvremote.ScreenActivity (server)'
+12-29 12:14:33.029   473   526 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~fZPRE1dToMIexSB_7IreRw==/fish.wonder.tvremote-uZjt__FjrRRqLb3gQaZGTg==/base.apk pkg=fish.wonder.tvremote isa=x86 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~fZPRE1dToMIexSB_7IreRw==/fish.wonder.tvremote-uZjt__FjrRRqLb3gQaZGTg==/oat classLoaderContext=PCL[]{PCL[/system/framework/android.test.base.jar]}
+12-29 12:14:33.029   401   487 V installd: DexInv: --- BEGIN '/data/app/~~fZPRE1dToMIexSB_7IreRw==/fish.wonder.tvremote-uZjt__FjrRRqLb3gQaZGTg==/base.apk' ---
+12-29 12:14:33.032   473   510 I ActivityManager: Killing 3465:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a76i0 (adj 0): isolated not needed
+12-29 12:14:33.044  4310  4310 W dex2oat32: /apex/com.android.art/bin/dex2oat32 --zip-fd=7 --zip-location=base.apk --input-vdex-fd=-1 --output-vdex-fd=9 --oat-fd=8 --oat-location=/data/app/~~fZPRE1dToMIexSB_7IreRw==/fish.wonder.tvremote-uZjt__FjrRRqLb3gQaZGTg==/oat/x86/base.odex --instruction-set=x86 --instruction-set-variant=x86 --instruction-set-features=default --runtime-arg -Xbootclasspath:/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar --runtime-arg -Xms64m --runtime-arg -Xmx512m --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --swap-fd=10 --classpath-dir=/data/app/~~fZPRE1dToMIexSB_7IreRw==/fish.wonder.tvremote-uZjt__FjrRRqLb3gQaZGTg== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]} --generate-mini-debug-info --compact-dex-level=none --runtime-arg -Xtarget-sdk-version:28 --runtime-arg -Xhidden-api-policy:enabled --compilation-reason=install
+12-29 12:14:33.044  4310  4310 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~fZPRE1dToMIexSB_7IreRw==/fish.wonder.tvremote-uZjt__FjrRRqLb3gQaZGTg== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-29 12:14:33.200   401   487 V installd: DexInv: --- END '/data/app/~~fZPRE1dToMIexSB_7IreRw==/fish.wonder.tvremote-uZjt__FjrRRqLb3gQaZGTg==/base.apk' (success) ---
+12-29 12:14:33.565   473   526 I ActivityManager: Force stopping fish.wonder.tvremote appid=10076 user=0: pkg removed
+12-29 12:14:33.816  1264  1264 I MediaProvider: Invalidating LocalCallingIdentity cache for package fish.wonder.tvremote. Reason: package android.intent.action.PACKAGE_REMOVED
+12-29 12:14:33.832  1264  1264 I MediaProvider: Invalidating LocalCallingIdentity cache for package fish.wonder.tvremote. Reason: package android.intent.action.PACKAGE_ADDED
+12-29 12:14:33.833   668   668 D AvrcpMediaPlayerList: Name of package changed: fish.wonder.tvremote
+12-29 12:14:33.971  1040  4372 I FontLog : Package fish.wonder.tvremote has no metadata [CONTEXT service_id=132 ]
+12-29 12:14:34.029  3690  4362 W SQLiteLog: (28) double-quoted string literal: "fish.wonder.tvremote"
+12-29 12:14:35.164  1116  4420 W chromium: [FTL:1116:4420:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:35.164  1116  4420 W chromium: "assistant.api.events.RecognitionEvent" from publisher "InitializeInternal"
+12-29 12:14:35.251   473  1289 I ActivityManager: Force stopping fish.wonder.tvremote appid=10076 user=0: from pid 4486
+12-29 12:14:35.437   473   500 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.MainActivity} from uid 2000
+12-29 12:14:35.475   473   511 I ActivityManager: Start proc 4532:fish.wonder.tvremote/u0a76 for pre-top-activity {fish.wonder.tvremote/fish.wonder.tvremote.MainActivity}
+12-29 12:14:35.694   473   500 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.android.vending/com.google.android.finsky.packagemonitor.impl.PackageMonitorReceiverImpl$RegisteredReceiver
+12-29 12:14:35.694   473   510 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.android.vending/com.google.android.finsky.packagemonitor.backgroundimpl.BackgroundPackageMonitorReceiverImpl$RegisteredReceiver
+12-29 12:14:35.694   473   510 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-29 12:14:35.694   473   510 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-29 12:14:35.695   473   510 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.google.android.tv/com.android.tv.receiver.PackageIntentsReceiver
+12-29 12:14:35.695   473   510 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-29 12:14:35.695   473   510 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.android.vending/com.google.android.finsky.packagemonitor.impl.PackageMonitorReceiverImpl$RegisteredReceiver
+12-29 12:14:35.695   473   510 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.android.vending/com.google.android.finsky.packagemonitor.backgroundimpl.BackgroundPackageMonitorReceiverImpl$RegisteredReceiver
+12-29 12:14:35.695   473   510 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-29 12:14:35.695   473   510 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-29 12:14:35.695   473   510 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-29 12:14:35.695   473   510 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.google.android.tv/com.android.tv.receiver.PackageIntentsReceiver
+12-29 12:14:35.706  4324  4454 I Finsky  : [355] Asset module broadcast after update successful for package fish.wonder.tvremote.
+12-29 12:14:35.709  4324  4324 I Finsky  : [2] AIM: AppInfoCacheUpdater -> invalidating apps: [fish.wonder.tvremote]
+12-29 12:14:35.755   473   473 D NotificationService: 0|fish.wonder.tvremote|1|null|10076: granting content://settings/system/notification_sound
+12-29 12:14:35.755   473   473 D NotificationService: 0|fish.wonder.tvremote|1|null|10076: granting content://settings/system/notification_sound
+12-29 12:14:35.772  1116  4420 W chromium: [FTL:1116:4420:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:35.772  1116  4420 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-29 12:14:35.775  1116  4483 W chromium: [FTL:1116:4483:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:35.775  1116  4483 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+12-29 12:14:35.776  1116  4483 W chromium: [FTL:1116:4483:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:35.776  1116  4483 W chromium: "assistant.api.events.ConversationEvent" from publisher "ActivityManagerImpl"
+12-29 12:14:35.870  4532  4592 I TetheringManager: registerTetheringEventCallback:fish.wonder.tvremote
+12-29 12:14:35.872   473   500 I WifiService: setWifiEnabled package=fish.wonder.tvremote uid=10076 enable=true
+12-29 12:14:35.913  4324  4402 I Finsky  : [318] AIM: AppInfoManager-Perf > OnDeviceAppInfo > cacheHitCount=0, cacheMissCount=1. Missed  in cache (limit 10) : [fish.wonder.tvremote]
+12-29 12:14:35.920  4324  4415 I Finsky  : [329] AIM: AppInfoManager-Perf > OnDeviceAppInfo > cacheHitCount=0, cacheMissCount=1. Missed  in cache (limit 10) : [fish.wonder.tvremote]
+12-29 12:14:35.936  4532  4589 I TVRemote: feed: building
+12-29 12:14:35.938  4324  4415 I Finsky  : [329] AIM: AppInfoManager-Perf > ItemModel > CacheSize=0, cacheHitCount=0, cacheMissCount=1, total appsWithNoServerDataCount=0. Missed  in cache (limit 10) : [fish.wonder.tvremote]
+12-29 12:14:35.940  4324  4415 I Finsky  : [329] ItemStore: Not cached: fish.wonder.tvremote
+12-29 12:14:35.948   473  2108 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-29 12:14:35.948   473   510 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-29 12:14:35.950  4324  4415 I Finsky  : [329] AIM: AppInfoManager-Perf > ItemModel > CacheSize=0, cacheHitCount=0, cacheMissCount=1, total appsWithNoServerDataCount=0. Missed  in cache (limit 10) : [fish.wonder.tvremote]
+12-29 12:14:35.950  4324  4415 I Finsky  : [329] ItemStore: Not cached: fish.wonder.tvremote
+12-29 12:14:36.090   473   509 D ArtManagerInternalImpl: /data/misc/iorapd/fish.wonder.tvremote/34/fish.wonder.tvremote.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-29 12:14:36.102   473   509 I ActivityTaskManager: Displayed fish.wonder.tvremote/.MainActivity: +629ms
+12-29 12:14:36.120  4613  4613 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:14:36.123  4613  4613 I AndroidRuntime: Using default boot image
+12-29 12:14:36.123  4613  4613 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:14:36.138  4324  4402 E Finsky  : [318] ItemStore: getItems RPC failed for item fish.wonder.tvremote
+12-29 12:14:36.138  4324  4402 E Finsky  : [318] ItemStore: getItems RPC failed for item fish.wonder.tvremote
+12-29 12:14:36.147  1116  4483 I katniss_interactor_UiActionExecutor: Foreground app = fish.wonder.tvremote
+12-29 12:14:36.174  1116  4483 W chromium: [FTL:1116:4483:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:36.174  1116  4483 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-29 12:14:36.275  4613  4613 D AndroidRuntime: Calling main entry fish.wonder.tvremote.Shell
+12-29 12:14:36.432  4664  4664 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:14:36.433  4664  4664 I AndroidRuntime: Using default boot image
+12-29 12:14:36.433  4664  4664 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:14:36.482  4664  4664 D AndroidRuntime: Calling main entry com.android.commands.hid.Hid
+12-29 12:14:36.483  4664  4664 I AndroidRuntime: VM exiting with result code 1.
+12-29 12:14:36.537  1116  4483 E chromium: [FTL:1116:4483:ERROR:action_processor.cc(537)] Module "feedback" tried to
+12-29 12:14:36.537  1116  4483 E chromium: shadow action_path "feedback.UPLOAD_CRASH_REPORT", but it is already registered
+12-29 12:14:36.537  1116  4483 E chromium: by "android_feedback"
+12-29 12:14:36.537  1116  4483 W chromium: [FTL:1116:4483:WARNING:action_processor.cc(197)] Failed to find
+12-29 12:14:36.537  1116  4483 W chromium: |conversation_id| for |interaction_id|: 0
+12-29 12:14:36.537  1116  4483 W chromium: [FTL:1116:4483:WARNING:action_processor.cc(197)] Failed to find
+12-29 12:14:36.537  1116  4483 W chromium: |conversation_id| for |interaction_id|: 66
+12-29 12:14:36.537  1116  4483 W chromium: [FTL:1116:4483:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:36.537  1116  4483 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "ProcessSettingsAction"
+12-29 12:14:36.537  1116  4496 W chromium: [FTL:1116:4496:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:36.537  1116  4496 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+12-29 12:14:36.537  1116  4496 W chromium: [FTL:1116:4496:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:36.537  1116  4496 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+12-29 12:14:36.538  1116  4483 W chromium: [FTL:1116:4483:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:36.538  1116  4483 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "ProcessSettingsAction"
+12-29 12:14:36.538  1116  4483 W chromium: [FTL:1116:4483:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:36.538  1116  4483 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-29 12:14:36.546  1116  4420 W chromium: [FTL:1116:4420:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:36.546  1116  4420 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-29 12:14:36.546  1116  4420 W chromium: [FTL:1116:4420:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:36.546  1116  4420 W chromium: "assistant.api.events.MetricEvent" from publisher "UmaMetricsForwarder"
+12-29 12:14:36.572  1116  4483 I katniss_interactor_UiActionExecutor: Foreground app = fish.wonder.tvremote
+12-29 12:14:36.575  1116  4483 W chromium: [FTL:1116:4483:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:36.575  1116  4483 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-29 12:14:36.578  1116  4420 W chromium: [FTL:1116:4420:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:36.578  1116  4420 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-29 12:14:36.675  1116  4420 W chromium: [FTL:1116:4420:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:36.675  1116  4420 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-29 12:14:37.100  1116  4483 E chromium: [FTL:1116:4483:ERROR:action_processor.cc(537)] Module "feedback" tried to
+12-29 12:14:37.100  1116  4483 E chromium: shadow action_path "feedback.UPLOAD_CRASH_REPORT", but it is already registered
+12-29 12:14:37.100  1116  4483 E chromium: by "android_feedback"
+12-29 12:14:37.100  1116  4483 W chromium: [FTL:1116:4483:WARNING:publisher.cc(34)] No subscribers for event
+12-29 12:14:37.100  1116  4483 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-29 12:14:37.338   473   500 I ActivityTaskManager: START u0 {flg=0x24010000 cmp=fish.wonder.tvremote/.ScreenActivity} from uid 10076
+12-29 12:14:37.349   473   511 I ActivityManager: Start proc 4700:fish.wonder.tvremote:screen/u0a76 for pre-top-activity {fish.wonder.tvremote/fish.wonder.tvremote.ScreenActivity}
+12-29 12:14:37.615  4700  4700 I TetheringManager: registerTetheringEventCallback:fish.wonder.tvremote
+12-29 12:14:37.633   473   511 I ActivityManager: Start proc 4738:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {fish.wonder.tvremote/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 12:14:37.693   473  3261 D ConnectivityService: requestNetwork for uid/pid:10076/4700 NetworkRequest [ TRACK_DEFAULT id=34, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10076 AdministratorUids: [] RequestorUid: 10076 RequestorPackageName: fish.wonder.tvremote] ]
+12-29 12:14:37.693   473   618 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=34, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10076 AdministratorUids: [] RequestorUid: 10076 RequestorPackageName: fish.wonder.tvremote] ] with score 60 and providerId 2
+12-29 12:14:37.693   473   618 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=34, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10076 AdministratorUids: [] RequestorUid: 10076 RequestorPackageName: fish.wonder.tvremote] ] with score 60 and providerId 2
+12-29 12:14:37.693   473   653 D Ethernet: got request NetworkRequest [ TRACK_DEFAULT id=34, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10076 AdministratorUids: [] RequestorUid: 10076 RequestorPackageName: fish.wonder.tvremote] ] with score 60 and providerId 2
+12-29 12:14:37.938   473   509 D ArtManagerInternalImpl: /data/misc/iorapd/fish.wonder.tvremote/34/fish.wonder.tvremote.ScreenActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-29 12:14:37.949   473   509 I ActivityTaskManager: Displayed fish.wonder.tvremote/.ScreenActivity: +598ms
+12-29 12:14:47.752  4532  4589 I TVRemote: feed: 26 shows
+12-29 12:14:55.495  4995  4995 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:14:55.497  4995  4995 I AndroidRuntime: Using default boot image
+12-29 12:14:55.497  4995  4995 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:14:55.628  4995  4995 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:14:55.633  4995  4995 D AndroidRuntime: Shutting down VM
+12-29 12:14:56.567  5014  5014 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:14:56.573  5014  5014 I AndroidRuntime: Using default boot image
+12-29 12:14:56.573  5014  5014 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:14:56.646  5014  5014 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:14:56.664  5014  5014 D AndroidRuntime: Shutting down VM
+12-29 12:14:57.538  5028  5028 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:14:57.539  5028  5028 I AndroidRuntime: Using default boot image
+12-29 12:14:57.542  5028  5028 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:14:57.611  5028  5028 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:14:57.615  5028  5028 D AndroidRuntime: Shutting down VM
+12-29 12:14:58.529  5041  5041 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:14:58.530  5041  5041 I AndroidRuntime: Using default boot image
+12-29 12:14:58.530  5041  5041 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:14:58.590  5041  5041 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:14:58.595  5041  5041 D AndroidRuntime: Shutting down VM
+12-29 12:14:59.570  5056  5056 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:14:59.571  5056  5056 I AndroidRuntime: Using default boot image
+12-29 12:14:59.571  5056  5056 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:14:59.787  5056  5056 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:14:59.797  5056  5056 D AndroidRuntime: Shutting down VM
+12-29 12:15:00.736  5069  5069 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:15:00.737  5069  5069 I AndroidRuntime: Using default boot image
+12-29 12:15:00.737  5069  5069 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:15:00.841  5069  5069 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:15:00.849  5069  5069 D AndroidRuntime: Shutting down VM
+12-29 12:15:01.746  5083  5083 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:15:01.761  5083  5083 I AndroidRuntime: Using default boot image
+12-29 12:15:01.762  5083  5083 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:15:01.843  5083  5083 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:15:01.846  5083  5083 D AndroidRuntime: Shutting down VM
+12-29 12:15:02.744  5096  5096 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:15:02.747  5096  5096 I AndroidRuntime: Using default boot image
+12-29 12:15:02.747  5096  5096 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:15:02.840  5096  5096 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:15:02.861  5096  5096 D AndroidRuntime: Shutting down VM
+12-29 12:15:03.775  5110  5110 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:15:03.777  5110  5110 I AndroidRuntime: Using default boot image
+12-29 12:15:03.777  5110  5110 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:15:03.843  5110  5110 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:15:03.862  5110  5110 D AndroidRuntime: Shutting down VM
+12-29 12:15:07.306  5138  5138 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:15:07.308  5138  5138 I AndroidRuntime: Using default boot image
+12-29 12:15:07.308  5138  5138 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:15:07.376  5138  5138 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:15:07.396  5138  5138 D AndroidRuntime: Shutting down VM
+12-29 12:15:07.406  5138  5151 I AndroidRuntime: NOTE: attach of thread 'Binder:5138_2' failed
+12-29 12:15:08.857  5152  5152 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:15:08.858  5152  5152 I AndroidRuntime: Using default boot image
+12-29 12:15:08.858  5152  5152 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:15:08.924  5152  5152 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:15:08.938  5152  5152 D AndroidRuntime: Shutting down VM
+12-29 12:15:10.418  5171  5171 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:15:10.430  5171  5171 I AndroidRuntime: Using default boot image
+12-29 12:15:10.430  5171  5171 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:15:10.521  5171  5171 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:15:10.537  5171  5171 D AndroidRuntime: Shutting down VM
+12-29 12:15:13.100  5195  5195 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:15:13.103  5195  5195 I AndroidRuntime: Using default boot image
+12-29 12:15:13.103  5195  5195 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:15:13.167  5195  5195 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:15:13.173  5195  5195 D AndroidRuntime: Shutting down VM
+12-29 12:15:14.700  5209  5209 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:15:14.708  5209  5209 I AndroidRuntime: Using default boot image
+12-29 12:15:14.708  5209  5209 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:15:14.782  5209  5209 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:15:14.799  5209  5209 D AndroidRuntime: Shutting down VM
+12-29 12:15:20.965  2487  2487 I chromium: [2487:2487:INFO:debug_endpoint_manager_grpc_client.cc(365)] gRPC client channel state changed to GRPC_CHANNEL_TRANSIENT_FAILURE
+12-29 12:15:26.847  2487  2487 I chromium: [2487:2487:INFO:metrics_stat_logger.cc(55)] Metrics stat for the past 60 secs : total=4
+12-29 12:15:26.847  2487  2487 I chromium: [metrics_stat_logger] Cloud.Transport.Https.Register.Out=1
+12-29 12:15:26.847  2487  2487 I chromium: [metrics_stat_logger] Cloud.Transport.Https.Register.Out.Error=1
+12-29 12:15:26.847  2487  2487 I chromium: [metrics_stat_logger] Setup.eureka_info.Local=1
+12-29 12:15:26.847  2487  2487 I chromium: [metrics_stat_logger] Setup.eureka_info.Local.200=1
+12-29 12:15:26.886  2487  2581 I chromium: [2487:2581:INFO:wifi_proximity.cc(177)] Request scan.
+12-29 12:15:27.221  4532  4588 I TVRemote: List: 0 of 3 don't play here
+12-29 12:15:34.519   473  3763 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.PlayerActivity (has extras)} from uid 2000
+12-29 12:15:34.746   473   753 I MediaFocusControl: requestAudioFocus() from uid/pid 10076/4532 clientId=android.media.AudioManager@240464 callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
+12-29 12:15:35.115   473   509 D ArtManagerInternalImpl: /data/misc/iorapd/fish.wonder.tvremote/34/fish.wonder.tvremote.PlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-29 12:15:35.127   473   509 I ActivityTaskManager: Displayed fish.wonder.tvremote/.PlayerActivity: +594ms
+12-29 12:15:35.665  2487  2582 I chromium: [2487:2582:INFO:structure_info_from_trusted_devices.cc(311)] Getting trusted devices from HDS, num_in_flight_requests = 1
+12-29 12:15:35.665  2487  2487 W chromium: [2487:2487:WARNING:client_auth_signer.cc(168)] No private key, hence empty signature.
+12-29 12:15:35.665  2487  2487 I chromium: [2487:2487:INFO:application_identification_settings.cc(1437)] CreateJwt completed; running all done signing callbacks.
+12-29 12:15:35.665  2487  2487 I chromium: [2487:2487:INFO:application_identification_settings.cc(1442)] Missing signature, return empty JWT
+12-29 12:15:35.665  2487  2487 E chromium: [2487:2487:ERROR:ccs_transport_https.cc(1198)] CreateAndSignJwtAsync() returned invalid JWT. Not attaching to headers.
+12-29 12:15:35.665  2487  2487 E chromium: [2487:2487:ERROR:cast_auth_headers.cc(169)] Unable to update signature header
+12-29 12:15:35.665  2487  2487 I chromium: [2487:2487:INFO:metrics_recorder.cc(188)] cast event: Cloud.Transport.Https.GetTrustedDevices.Out
+12-29 12:15:35.692  2487  2487 E chromium: [2487:2487:ERROR:ccs_transport_https.cc(1846)] Received response code 401 for message_id = 7a9d74dc-8b18-416a-89a8-609c554af0c9 - 
+12-29 12:15:35.693  2487  2487 I chromium: [2487:2487:INFO:metrics_recorder.cc(188)] cast event: Cloud.Transport.Https.GetTrustedDevices.Out.Error
+12-29 12:15:35.693  2487  2582 E chromium: [2487:2582:ERROR:structure_info_from_trusted_devices.cc(379)] Failed to get trusted devices from HDS.
+12-29 12:15:35.710  4532  4584 I TVRemote: don't play here: []
+12-29 12:15:48.813  5782  5782 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:15:48.826  5782  5782 I AndroidRuntime: Using default boot image
+12-29 12:15:48.826  5782  5782 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:15:48.892  5782  5782 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:15:48.931  5782  5782 D AndroidRuntime: Shutting down VM
+12-29 12:15:49.275   473  1355 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{e6ea46a u0 fish.wonder.tvremote/.PlayerActivity t8 f}}
+12-29 12:15:55.541   473  3839 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.PlayerActivity (has extras)} from uid 2000
+12-29 12:15:55.736   473  1355 I MediaFocusControl: requestAudioFocus() from uid/pid 10076/4532 clientId=android.media.AudioManager@27d1b66 callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
+12-29 12:15:55.927   473   509 D ArtManagerInternalImpl: /data/misc/iorapd/fish.wonder.tvremote/34/fish.wonder.tvremote.PlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-29 12:15:55.927   473   509 I ActivityTaskManager: Displayed fish.wonder.tvremote/.PlayerActivity: +353ms
+12-29 12:16:14.173   473  3637 I MediaFocusControl: requestAudioFocus() from uid/pid 10076/4532 clientId=android.media.AudioManager@27d1b66 callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
+12-29 12:16:16.243   473  1356 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.PlayerActivity (has extras)} from uid 2000
+12-29 12:16:16.270   473  1356 I MediaFocusControl: requestAudioFocus() from uid/pid 10076/4532 clientId=android.media.AudioManager@27d1b66 callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
+12-29 12:16:25.890  2487  2487 W chromium: [2487:2487:WARNING:ccs_manager_impl.cc(1522)] Device does not have a weave device id
+12-29 12:16:25.890  2487  2487 I chromium: [2487:2487:INFO:ccs_transport_https.cc(1242)] No cloud settings for register request
+12-29 12:16:25.890  2487  2487 W chromium: [2487:2487:WARNING:client_auth_signer.cc(168)] No private key, hence empty signature.
+12-29 12:16:25.890  2487  2487 I chromium: [2487:2487:INFO:ccs_manager_impl.cc(1452)] Registering device with CCS: message_id = d037e821-b310-41a8-bb62-9520a8e974f4
+12-29 12:16:25.890  2487  2487 I chromium: [2487:2487:INFO:application_identification_settings.cc(1437)] CreateJwt completed; running all done signing callbacks.
+12-29 12:16:25.890  2487  2487 I chromium: [2487:2487:INFO:application_identification_settings.cc(1442)] Missing signature, return empty JWT
+12-29 12:16:25.890  2487  2487 E chromium: [2487:2487:ERROR:ccs_transport_https.cc(1198)] CreateAndSignJwtAsync() returned invalid JWT. Not attaching to headers.
+12-29 12:16:25.890  2487  2487 E chromium: [2487:2487:ERROR:cast_auth_headers.cc(169)] Unable to update signature header
+12-29 12:16:25.890  2487  2487 I chromium: [2487:2487:INFO:metrics_recorder.cc(188)] cast event: Cloud.Transport.Https.Register.Out
+12-29 12:16:25.945  2487  2487 E chromium: [2487:2487:ERROR:ccs_transport_https.cc(1846)] Received response code 403 for message_id = d037e821-b310-41a8-bb62-9520a8e974f4 - 
+12-29 12:16:25.945  2487  2487 I chromium: [2487:2487:INFO:metrics_recorder.cc(188)] cast event: Cloud.Transport.Https.Register.Out.Error
+12-29 12:16:25.945  2487  2487 I chromium: [2487:2487:INFO:ccs_manager_impl.cc(2465)] Scheduling next register for device in time: 228.844 s
+12-29 12:16:26.847  2487  2487 I chromium: [2487:2487:INFO:metrics_stat_logger.cc(55)] Metrics stat for the past 60 secs : total=4
+12-29 12:16:26.847  2487  2487 I chromium: [metrics_stat_logger] Cloud.Transport.Https.GetTrustedDevices.Out=1
+12-29 12:16:26.847  2487  2487 I chromium: [metrics_stat_logger] Cloud.Transport.Https.GetTrustedDevices.Out.Error=1
+12-29 12:16:26.847  2487  2487 I chromium: [metrics_stat_logger] Cloud.Transport.Https.Register.Out=1
+12-29 12:16:26.847  2487  2487 I chromium: [metrics_stat_logger] Cloud.Transport.Https.Register.Out.Error=1
+12-29 12:16:32.794  2487  2487 I chromium: [2487:2487:INFO:debug_endpoint_manager_grpc_client.cc(365)] gRPC client channel state changed to GRPC_CHANNEL_TRANSIENT_FAILURE
+12-29 12:16:45.331  7413  7413 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 12:16:45.332  7413  7413 I AndroidRuntime: Using default boot image
+12-29 12:16:45.332  7413  7413 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:16:45.384  7413  7413 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:16:45.405  7413  7413 D AndroidRuntime: Shutting down VM
+12-29 12:16:45.595   473  1284 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{508277f u0 fish.wonder.tvremote/.PlayerActivity t9 f}}
