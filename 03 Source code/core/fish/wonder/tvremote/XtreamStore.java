@@ -73,6 +73,11 @@ final class XtreamStore {
     static synchronized void clear(File dir) {
         new File(dir, FILE).delete();
         new File(dir, FILE + ".tmp").delete();
+        try {
+            KeyStore store = KeyStore.getInstance("AndroidKeyStore");
+            store.load(null);
+            if (store.containsAlias(ALIAS)) store.deleteEntry(ALIAS);
+        } catch (Exception ignored) { }
     }
 
     static JSONArray channels(File dir) throws IOException, JSONException {
