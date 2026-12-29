@@ -1,175 +1,172 @@
-12-29 12:13:26.239   510   549 I ActivityManager: Force stopping fish.wonder.tvremote appid=10130 user=-1: installPackageLI
-12-29 12:13:26.239   510   549 I ActivityManager: Killing 2359:fish.wonder.tvremote/u0a130 (adj 200): stop fish.wonder.tvremote due to installPackageLI
-12-29 12:13:26.245   510   565 I PackageManager: Update package fish.wonder.tvremote code path from /data/app/~~RwIi9Wth1Rp9zwzwteEv2w==/fish.wonder.tvremote-md-98fhUxciuUgVpHAXGpA== to /data/app/~~p_XQ5y02LTksHWb0BfME3w==/fish.wonder.tvremote-rNvKHpRkfg2TCuuywK2i9A==; Retain data and using new
-12-29 12:13:26.245   510   565 I PackageManager: Update package fish.wonder.tvremote resource path from /data/app/~~RwIi9Wth1Rp9zwzwteEv2w==/fish.wonder.tvremote-md-98fhUxciuUgVpHAXGpA== to /data/app/~~p_XQ5y02LTksHWb0BfME3w==/fish.wonder.tvremote-rNvKHpRkfg2TCuuywK2i9A==; Retain data and using new
-12-29 12:13:26.247   510   549 I ActivityManager: Killing 2475:fish.wonder.tvremote:screen/u0a130 (adj 0): stop fish.wonder.tvremote due to installPackageLI
-12-29 12:13:26.249   510   549 W ActivityTaskManager: Force removing ActivityRecord{2f06cc2 u0 fish.wonder.tvremote/.ScreenActivity t9 f}}: app died, no saved state
-12-29 12:13:26.276  2510  2510 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-29 12:13:26.279   510   691 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=21, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ], android.os.BinderProxy@d2ae1bb)
-12-29 12:13:26.279   510   691 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=20, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ], android.os.BinderProxy@dab46d8)
-12-29 12:13:26.282   510   655 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=20, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ] (release request)
-12-29 12:13:26.293   510   549 I ActivityManager: Killing 2510:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a130i0 (adj 0): isolated not needed
-12-29 12:13:26.315   510   565 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~p_XQ5y02LTksHWb0BfME3w==/fish.wonder.tvremote-rNvKHpRkfg2TCuuywK2i9A==/base.apk pkg=fish.wonder.tvremote isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~p_XQ5y02LTksHWb0BfME3w==/fish.wonder.tvremote-rNvKHpRkfg2TCuuywK2i9A==/oat classLoaderContext=PCL[]{PCL[/system/framework/android.test.base.jar]}
-12-29 12:13:26.316   424   424 V installd: DexInv: --- BEGIN '/data/app/~~p_XQ5y02LTksHWb0BfME3w==/fish.wonder.tvremote-rNvKHpRkfg2TCuuywK2i9A==/base.apk' ---
-12-29 12:13:26.383  2664  2664 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~p_XQ5y02LTksHWb0BfME3w==/fish.wonder.tvremote-rNvKHpRkfg2TCuuywK2i9A== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
-12-29 12:13:26.753   424   424 V installd: DexInv: --- END '/data/app/~~p_XQ5y02LTksHWb0BfME3w==/fish.wonder.tvremote-rNvKHpRkfg2TCuuywK2i9A==/base.apk' (success) ---
-12-29 12:13:26.783   510   565 I ActivityManager: Force stopping fish.wonder.tvremote appid=10130 user=0: pkg removed
-12-29 12:13:26.787   510   549 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-29 12:13:26.801   510   549 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
-12-29 12:13:26.801   510   549 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-29 12:13:26.807  1660  1660 I MediaProvider: Invalidating LocalCallingIdentity cache for package fish.wonder.tvremote. Reason: package android.intent.action.PACKAGE_REMOVED
-12-29 12:13:26.808  1660  1660 I MediaProvider: Invalidating LocalCallingIdentity cache for package fish.wonder.tvremote. Reason: package android.intent.action.PACKAGE_ADDED
-12-29 12:13:26.817   698   698 D AvrcpMediaPlayerList: Name of package changed: fish.wonder.tvremote
-12-29 12:13:26.885   510   550 I ActivityManager: Start proc 2680:fish.wonder.tvremote/u0a130 for broadcast {fish.wonder.tvremote/fish.wonder.tvremote.BootReceiver}
-12-29 12:13:26.985   510   988 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service fish.wonder.tvremote/.RemoteService
-12-29 12:13:27.005   510  1856 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service fish.wonder.tvremote/.RemoteService
-12-29 12:13:27.030  2680  2730 I TetheringManager: registerTetheringEventCallback:fish.wonder.tvremote
-12-29 12:13:27.031   510  1856 I WifiService: setWifiEnabled package=fish.wonder.tvremote uid=10130 enable=true
-12-29 12:13:27.031  2680  2727 I TVRemote: feed: building
-12-29 12:13:27.127  2737  2737 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:13:27.133  2737  2737 I AndroidRuntime: Using default boot image
-12-29 12:13:27.133  2737  2737 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:13:27.196   510   510 D NotificationService: 0|fish.wonder.tvremote|1|null|10130: granting content://settings/system/notification_sound
-12-29 12:13:27.197   510   510 D NotificationService: 0|fish.wonder.tvremote|1|null|10130: granting content://settings/system/notification_sound
-12-29 12:13:27.210   709   709 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|fish.wonder.tvremote|1|null|10130
-12-29 12:13:27.210   709   709 D InterruptionStateProvider: No heads up: unimportant notification: 0|fish.wonder.tvremote|1|null|10130
-12-29 12:13:27.213  2737  2737 D AndroidRuntime: Calling main entry fish.wonder.tvremote.Shell
-12-29 12:13:27.213   709   709 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|fish.wonder.tvremote|1|null|10130
-12-29 12:13:27.213   709   709 D InterruptionStateProvider: No heads up: unimportant notification: 0|fish.wonder.tvremote|1|null|10130
-12-29 12:13:27.392   510   691 I ActivityManager: Force stopping fish.wonder.tvremote appid=10130 user=0: from pid 2772
-12-29 12:13:27.392   510   691 I ActivityManager: Killing 2680:fish.wonder.tvremote/u0a130 (adj 200): stop fish.wonder.tvremote due to from pid 2772
-12-29 12:13:27.428   510   538 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.MainActivity} from uid 0
-12-29 12:13:27.462   510   550 I ActivityManager: Start proc 2788:fish.wonder.tvremote/u0a130 for pre-top-activity {fish.wonder.tvremote/fish.wonder.tvremote.MainActivity}
-12-29 12:13:27.673  2788  2823 I TVRemote: feed: building
-12-29 12:13:27.693  2788  2826 I TetheringManager: registerTetheringEventCallback:fish.wonder.tvremote
-12-29 12:13:27.694   510   608 I WifiService: setWifiEnabled package=fish.wonder.tvremote uid=10130 enable=true
-12-29 12:13:27.836   510   510 D NotificationService: 0|fish.wonder.tvremote|1|null|10130: granting content://settings/system/notification_sound
-12-29 12:13:27.836   510   510 D NotificationService: 0|fish.wonder.tvremote|1|null|10130: granting content://settings/system/notification_sound
-12-29 12:13:27.844   709   709 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|fish.wonder.tvremote|1|null|10130
-12-29 12:13:27.845   709   709 D InterruptionStateProvider: No heads up: unimportant notification: 0|fish.wonder.tvremote|1|null|10130
-12-29 12:13:27.871   709   709 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|fish.wonder.tvremote|1|null|10130
-12-29 12:13:27.871   709   709 D InterruptionStateProvider: No heads up: unimportant notification: 0|fish.wonder.tvremote|1|null|10130
-12-29 12:13:27.986  2836  2836 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:13:27.997  2836  2836 I AndroidRuntime: Using default boot image
-12-29 12:13:27.997  2836  2836 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:13:28.200   510   548 D ArtManagerInternalImpl: /data/misc/iorapd/fish.wonder.tvremote/34/fish.wonder.tvremote.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-29 12:13:28.200   510   548 I ActivityTaskManager: Displayed fish.wonder.tvremote/.MainActivity: +772ms
-12-29 12:13:28.249  2836  2836 D AndroidRuntime: Calling main entry fish.wonder.tvremote.Shell
-12-29 12:13:28.423  2872  2872 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:13:28.424  2872  2872 I AndroidRuntime: Using default boot image
-12-29 12:13:28.424  2872  2872 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:13:28.470  2872  2872 D AndroidRuntime: Calling main entry com.android.commands.hid.Hid
-12-29 12:13:28.471  2872  2872 I AndroidRuntime: VM exiting with result code 1.
-12-29 12:13:29.112   510  1852 I ActivityTaskManager: START u0 {flg=0x24010000 cmp=fish.wonder.tvremote/.ScreenActivity} from uid 10130
-12-29 12:13:29.123   510   550 I ActivityManager: Start proc 2895:fish.wonder.tvremote:screen/u0a130 for pre-top-activity {fish.wonder.tvremote/fish.wonder.tvremote.ScreenActivity}
-12-29 12:13:29.247  2895  2895 I TetheringManager: registerTetheringEventCallback:fish.wonder.tvremote
-12-29 12:13:29.258   510   550 I ActivityManager: Start proc 2924:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {fish.wonder.tvremote/org.chromium.content.app.SandboxedProcessService0:0}
-12-29 12:13:29.310   510   608 D ConnectivityService: requestNetwork for uid/pid:10130/2895 NetworkRequest [ TRACK_DEFAULT id=22, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ]
-12-29 12:13:29.332  1046  1046 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=22, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ] with score 60 and providerId 3
-12-29 12:13:29.333   510   651 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=22, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ] with score 60 and providerId 3
-12-29 12:13:29.333   510   651 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=22, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ] with score 60 and providerId 3
-12-29 12:13:29.412   709   709 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|fish.wonder.tvremote|1|null|10130
-12-29 12:13:29.425   709   709 D InterruptionStateProvider: No heads up: unimportant notification: 0|fish.wonder.tvremote|1|null|10130
-12-29 12:13:29.863   510   548 D ArtManagerInternalImpl: /data/misc/iorapd/fish.wonder.tvremote/34/fish.wonder.tvremote.ScreenActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-29 12:13:29.864   510   548 I ActivityTaskManager: Displayed fish.wonder.tvremote/.ScreenActivity: +750ms
-12-29 12:13:32.431   425  2783 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/fish.wonder.tvremote/34/fish.wonder.tvremote.MainActivity/raw_traces/1798546412430692345.perfetto_trace.pb
-12-29 12:13:34.120   425  2891 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/fish.wonder.tvremote/34/fish.wonder.tvremote.ScreenActivity/raw_traces/1798546414120717059.perfetto_trace.pb
-12-29 12:13:39.137  2788  2823 I TVRemote: feed: 26 shows
-12-29 12:13:49.486  3059  3059 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:13:49.491  3059  3059 I AndroidRuntime: Using default boot image
-12-29 12:13:49.491  3059  3059 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:13:49.609  3059  3059 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:13:49.745  3059  3059 D AndroidRuntime: Shutting down VM
-12-29 12:13:50.702  3074  3074 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:13:50.704  3074  3074 I AndroidRuntime: Using default boot image
-12-29 12:13:50.704  3074  3074 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:13:50.794  3074  3074 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:13:51.902  3074  3074 D AndroidRuntime: Shutting down VM
-12-29 12:13:52.798  3088  3088 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:13:52.800  3088  3088 I AndroidRuntime: Using default boot image
-12-29 12:13:52.800  3088  3088 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:13:52.904  3088  3088 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:13:52.953  3088  3088 D AndroidRuntime: Shutting down VM
-12-29 12:13:53.951  3102  3102 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:13:53.953  3102  3102 I AndroidRuntime: Using default boot image
-12-29 12:13:53.953  3102  3102 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:13:54.043  3102  3102 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:13:54.409  3102  3102 D AndroidRuntime: Shutting down VM
-12-29 12:13:55.324  3116  3116 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:13:55.326  3116  3116 I AndroidRuntime: Using default boot image
-12-29 12:13:55.326  3116  3116 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:13:55.416  3116  3116 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:13:55.798  3116  3116 D AndroidRuntime: Shutting down VM
-12-29 12:13:56.771  3130  3130 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:13:56.773  3130  3130 I AndroidRuntime: Using default boot image
-12-29 12:13:56.773  3130  3130 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:13:56.851  3130  3130 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:13:56.998  3130  3130 D AndroidRuntime: Shutting down VM
-12-29 12:13:57.950  3145  3145 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:13:57.953  3145  3145 I AndroidRuntime: Using default boot image
-12-29 12:13:57.953  3145  3145 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:13:58.059  3145  3145 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:13:58.381  3145  3145 D AndroidRuntime: Shutting down VM
-12-29 12:13:59.326  3164  3164 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:13:59.328  3164  3164 I AndroidRuntime: Using default boot image
-12-29 12:13:59.328  3164  3164 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:13:59.412  3164  3164 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:13:59.434  3164  3164 D AndroidRuntime: Shutting down VM
-12-29 12:13:59.454  3164  3175 I AndroidRuntime: NOTE: attach of thread 'Binder:3164_1' failed
-12-29 12:14:00.363  3176  3176 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:14:00.366  3176  3176 I AndroidRuntime: Using default boot image
-12-29 12:14:00.366  3176  3176 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:14:00.473  3176  3176 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:14:00.822  3176  3176 D AndroidRuntime: Shutting down VM
-12-29 12:14:05.339  3203  3203 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:14:05.342  3203  3203 I AndroidRuntime: Using default boot image
-12-29 12:14:05.342  3203  3203 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:14:05.483  3203  3203 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:14:05.489  3203  3203 D AndroidRuntime: Shutting down VM
-12-29 12:14:07.035  3219  3219 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:14:07.036  3219  3219 I AndroidRuntime: Using default boot image
-12-29 12:14:07.036  3219  3219 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:14:07.166  3219  3219 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:14:07.257  3219  3219 D AndroidRuntime: Shutting down VM
-12-29 12:14:08.802  3240  3240 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:14:08.803  3240  3240 I AndroidRuntime: Using default boot image
-12-29 12:14:08.803  3240  3240 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:14:08.875  3240  3240 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:14:08.934  3240  3240 D AndroidRuntime: Shutting down VM
-12-29 12:14:13.192  3264  3264 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:14:13.208  3264  3264 I AndroidRuntime: Using default boot image
-12-29 12:14:13.208  3264  3264 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:14:13.352  3264  3264 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:14:13.361  3264  3264 D AndroidRuntime: Shutting down VM
-12-29 12:14:14.908  3277  3277 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:14:14.910  3277  3277 I AndroidRuntime: Using default boot image
-12-29 12:14:14.910  3277  3277 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:14:14.986  3277  3277 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:14:15.359  3277  3277 D AndroidRuntime: Shutting down VM
-12-29 12:14:35.422  2788  2822 I TVRemote: List: 0 of 3 don't play here
-12-29 12:14:41.672   510  2661 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.PlayerActivity (has extras)} from uid 0
-12-29 12:14:41.984   510  1852 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2788 clientId=android.media.AudioManager@c790282 callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
-12-29 12:14:42.760   510   548 D ArtManagerInternalImpl: /data/misc/iorapd/fish.wonder.tvremote/34/fish.wonder.tvremote.PlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-29 12:14:42.761   510   548 I ActivityTaskManager: Displayed fish.wonder.tvremote/.PlayerActivity: +1s87ms
-12-29 12:14:57.828  3430  3430 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:14:57.829  3430  3430 I AndroidRuntime: Using default boot image
-12-29 12:14:57.829  3430  3430 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:14:57.920  3430  3430 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:14:58.033  3430  3430 D AndroidRuntime: Shutting down VM
-12-29 12:14:58.822   510   608 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{9ec155b u0 fish.wonder.tvremote/.PlayerActivity t11 f}}
-12-29 12:15:06.402   510   608 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.PlayerActivity (has extras)} from uid 0
-12-29 12:15:06.828   510  2661 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2788 clientId=android.media.AudioManager@af87eea callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
-12-29 12:15:07.225   510   548 D ArtManagerInternalImpl: /data/misc/iorapd/fish.wonder.tvremote/34/fish.wonder.tvremote.PlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-29 12:15:07.226   510   548 I ActivityTaskManager: Displayed fish.wonder.tvremote/.PlayerActivity: +786ms
-12-29 12:15:11.090  2788  2818 I TVRemote: don't play here: []
-12-29 12:15:25.343   510  1852 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2788 clientId=android.media.AudioManager@af87eea callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
-12-29 12:15:29.172   510   538 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.PlayerActivity (has extras)} from uid 0
-12-29 12:15:29.210   510  2634 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2788 clientId=android.media.AudioManager@af87eea callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
-12-29 12:16:05.086   510  2661 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.PlayerActivity (has extras)} from uid 0
-12-29 12:16:05.151   510  1852 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2788 clientId=android.media.AudioManager@af87eea callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
-12-29 12:16:34.541  3735  3735 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 12:16:34.542  3735  3735 I AndroidRuntime: Using default boot image
-12-29 12:16:34.542  3735  3735 I AndroidRuntime: Leaving lock profiling enabled
-12-29 12:16:34.599  3735  3735 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 12:16:34.704  3735  3735 D AndroidRuntime: Shutting down VM
-12-29 12:16:35.761   510  2661 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{a2dc2a8 u0 fish.wonder.tvremote/.PlayerActivity t12 f}}
+12-29 12:25:15.599   502   541 I ActivityManager: Force stopping fish.wonder.tvremote appid=10130 user=-1: installPackageLI
+12-29 12:25:15.599   502   541 I ActivityManager: Killing 2360:fish.wonder.tvremote/u0a130 (adj 200): stop fish.wonder.tvremote due to installPackageLI
+12-29 12:25:15.616   502   557 I PackageManager: Update package fish.wonder.tvremote code path from /data/app/~~cz7vzgJ3Yp_PQfUZitIgew==/fish.wonder.tvremote-xKxGKQQqZroSCJgm829uLA== to /data/app/~~1qgEdqIWkQwb3O4yTzJ2Ig==/fish.wonder.tvremote-3KWbfHr7WvBSrvr9oeSNWA==; Retain data and using new
+12-29 12:25:15.616   502   557 I PackageManager: Update package fish.wonder.tvremote resource path from /data/app/~~cz7vzgJ3Yp_PQfUZitIgew==/fish.wonder.tvremote-xKxGKQQqZroSCJgm829uLA== to /data/app/~~1qgEdqIWkQwb3O4yTzJ2Ig==/fish.wonder.tvremote-3KWbfHr7WvBSrvr9oeSNWA==; Retain data and using new
+12-29 12:25:15.629   502   541 I ActivityManager: Killing 2473:fish.wonder.tvremote:screen/u0a130 (adj 0): stop fish.wonder.tvremote due to installPackageLI
+12-29 12:25:15.630   502   541 W ActivityTaskManager: Force removing ActivityRecord{a1c0622 u0 fish.wonder.tvremote/.ScreenActivity t9 f}}: app died, no saved state
+12-29 12:25:15.665  2508  2508 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 12:25:15.671   502   541 I ActivityManager: Killing 2508:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a130i0 (adj 0): isolated not needed
+12-29 12:25:15.671   502  1155 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=21, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ], android.os.BinderProxy@abd1e71)
+12-29 12:25:15.671   502  1155 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=20, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ], android.os.BinderProxy@e329456)
+12-29 12:25:15.672   502   643 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=20, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ] (release request)
+12-29 12:25:15.698   502   557 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~1qgEdqIWkQwb3O4yTzJ2Ig==/fish.wonder.tvremote-3KWbfHr7WvBSrvr9oeSNWA==/base.apk pkg=fish.wonder.tvremote isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~1qgEdqIWkQwb3O4yTzJ2Ig==/fish.wonder.tvremote-3KWbfHr7WvBSrvr9oeSNWA==/oat classLoaderContext=PCL[]{PCL[/system/framework/android.test.base.jar]}
+12-29 12:25:15.699   424   424 V installd: DexInv: --- BEGIN '/data/app/~~1qgEdqIWkQwb3O4yTzJ2Ig==/fish.wonder.tvremote-3KWbfHr7WvBSrvr9oeSNWA==/base.apk' ---
+12-29 12:25:15.835  2642  2642 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~1qgEdqIWkQwb3O4yTzJ2Ig==/fish.wonder.tvremote-3KWbfHr7WvBSrvr9oeSNWA== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-29 12:25:16.057   424   424 V installd: DexInv: --- END '/data/app/~~1qgEdqIWkQwb3O4yTzJ2Ig==/fish.wonder.tvremote-3KWbfHr7WvBSrvr9oeSNWA==/base.apk' (success) ---
+12-29 12:25:16.064   502   557 I ActivityManager: Force stopping fish.wonder.tvremote appid=10130 user=0: pkg removed
+12-29 12:25:16.078   502   541 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-29 12:25:16.078   502   541 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-29 12:25:16.078   502   541 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:fish.wonder.tvremote flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-29 12:25:16.081  1388  1388 I MediaProvider: Invalidating LocalCallingIdentity cache for package fish.wonder.tvremote. Reason: package android.intent.action.PACKAGE_REMOVED
+12-29 12:25:16.082   686   686 D AvrcpMediaPlayerList: Name of package changed: fish.wonder.tvremote
+12-29 12:25:16.083  1388  1388 I MediaProvider: Invalidating LocalCallingIdentity cache for package fish.wonder.tvremote. Reason: package android.intent.action.PACKAGE_ADDED
+12-29 12:25:16.119   502   542 I ActivityManager: Start proc 2669:fish.wonder.tvremote/u0a130 for broadcast {fish.wonder.tvremote/fish.wonder.tvremote.BootReceiver}
+12-29 12:25:16.159   502  2619 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service fish.wonder.tvremote/.RemoteService
+12-29 12:25:16.192   502  2638 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service fish.wonder.tvremote/.RemoteService
+12-29 12:25:16.283  2669  2708 I TetheringManager: registerTetheringEventCallback:fish.wonder.tvremote
+12-29 12:25:16.293   502   529 I WifiService: setWifiEnabled package=fish.wonder.tvremote uid=10130 enable=true
+12-29 12:25:16.298  2669  2705 I TVRemote: feed: building
+12-29 12:25:16.361   502   502 D NotificationService: 0|fish.wonder.tvremote|1|null|10130: granting content://settings/system/notification_sound
+12-29 12:25:16.361   502   502 D NotificationService: 0|fish.wonder.tvremote|1|null|10130: granting content://settings/system/notification_sound
+12-29 12:25:16.367   707   707 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|fish.wonder.tvremote|1|null|10130
+12-29 12:25:16.367   707   707 D InterruptionStateProvider: No heads up: unimportant notification: 0|fish.wonder.tvremote|1|null|10130
+12-29 12:25:16.378  2715  2715 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:16.379  2715  2715 I AndroidRuntime: Using default boot image
+12-29 12:25:16.379  2715  2715 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:16.421  2715  2715 D AndroidRuntime: Calling main entry fish.wonder.tvremote.Shell
+12-29 12:25:16.423   707   707 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|fish.wonder.tvremote|1|null|10130
+12-29 12:25:16.424   707   707 D InterruptionStateProvider: No heads up: unimportant notification: 0|fish.wonder.tvremote|1|null|10130
+12-29 12:25:16.499   502   965 I ActivityManager: Force stopping fish.wonder.tvremote appid=10130 user=0: from pid 2746
+12-29 12:25:16.499   502   965 I ActivityManager: Killing 2669:fish.wonder.tvremote/u0a130 (adj 200): stop fish.wonder.tvremote due to from pid 2746
+12-29 12:25:16.538   502   793 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.MainActivity} from uid 0
+12-29 12:25:16.583   502   542 I ActivityManager: Start proc 2764:fish.wonder.tvremote/u0a130 for pre-top-activity {fish.wonder.tvremote/fish.wonder.tvremote.MainActivity}
+12-29 12:25:16.822  2764  2804 I TetheringManager: registerTetheringEventCallback:fish.wonder.tvremote
+12-29 12:25:16.823   502   629 I WifiService: setWifiEnabled package=fish.wonder.tvremote uid=10130 enable=true
+12-29 12:25:16.824  2764  2801 I TVRemote: feed: building
+12-29 12:25:16.910   502   502 D NotificationService: 0|fish.wonder.tvremote|1|null|10130: granting content://settings/system/notification_sound
+12-29 12:25:16.943   502   502 D NotificationService: 0|fish.wonder.tvremote|1|null|10130: granting content://settings/system/notification_sound
+12-29 12:25:16.946   707   707 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|fish.wonder.tvremote|1|null|10130
+12-29 12:25:16.947   707   707 D InterruptionStateProvider: No heads up: unimportant notification: 0|fish.wonder.tvremote|1|null|10130
+12-29 12:25:16.954   707   707 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|fish.wonder.tvremote|1|null|10130
+12-29 12:25:16.954   707   707 D InterruptionStateProvider: No heads up: unimportant notification: 0|fish.wonder.tvremote|1|null|10130
+12-29 12:25:17.010  2813  2813 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:17.011  2813  2813 I AndroidRuntime: Using default boot image
+12-29 12:25:17.011  2813  2813 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:17.167  2813  2813 D AndroidRuntime: Calling main entry fish.wonder.tvremote.Shell
+12-29 12:25:17.222   502   540 D ArtManagerInternalImpl: /data/misc/iorapd/fish.wonder.tvremote/40/fish.wonder.tvremote.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-29 12:25:17.223   502   540 I ActivityTaskManager: Displayed fish.wonder.tvremote/.MainActivity: +644ms
+12-29 12:25:17.415  2850  2850 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:17.416  2850  2850 I AndroidRuntime: Using default boot image
+12-29 12:25:17.416  2850  2850 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:17.452  2850  2850 D AndroidRuntime: Calling main entry com.android.commands.hid.Hid
+12-29 12:25:17.453  2850  2850 I AndroidRuntime: VM exiting with result code 1.
+12-29 12:25:18.166   502   793 I ActivityTaskManager: START u0 {flg=0x24010000 cmp=fish.wonder.tvremote/.ScreenActivity} from uid 10130
+12-29 12:25:18.175   502   542 I ActivityManager: Start proc 2873:fish.wonder.tvremote:screen/u0a130 for pre-top-activity {fish.wonder.tvremote/fish.wonder.tvremote.ScreenActivity}
+12-29 12:25:18.263  2873  2873 I TetheringManager: registerTetheringEventCallback:fish.wonder.tvremote
+12-29 12:25:18.274   502   542 I ActivityManager: Start proc 2901:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {fish.wonder.tvremote/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 12:25:18.307   502   793 D ConnectivityService: requestNetwork for uid/pid:10130/2873 NetworkRequest [ TRACK_DEFAULT id=22, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ]
+12-29 12:25:18.308  1050  1050 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=22, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ] with score 60 and providerId 3
+12-29 12:25:18.308   502   636 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=22, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ] with score 60 and providerId 3
+12-29 12:25:18.308   502   636 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=22, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: fish.wonder.tvremote] ] with score 60 and providerId 3
+12-29 12:25:18.465   707   707 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|fish.wonder.tvremote|1|null|10130
+12-29 12:25:18.465   707   707 D InterruptionStateProvider: No heads up: unimportant notification: 0|fish.wonder.tvremote|1|null|10130
+12-29 12:25:18.735   502   540 D ArtManagerInternalImpl: /data/misc/iorapd/fish.wonder.tvremote/40/fish.wonder.tvremote.ScreenActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-29 12:25:18.735   502   540 I ActivityTaskManager: Displayed fish.wonder.tvremote/.ScreenActivity: +511ms
+12-29 12:25:28.203  2764  2801 I TVRemote: feed: 26 shows
+12-29 12:25:38.296  3039  3039 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:38.298  3039  3039 I AndroidRuntime: Using default boot image
+12-29 12:25:38.298  3039  3039 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:38.362  3039  3039 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:38.517  3039  3039 D AndroidRuntime: Shutting down VM
+12-29 12:25:39.519  3053  3053 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:39.520  3053  3053 I AndroidRuntime: Using default boot image
+12-29 12:25:39.521  3053  3053 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:39.640  3053  3053 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:39.796  3053  3053 D AndroidRuntime: Shutting down VM
+12-29 12:25:40.818  3068  3068 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:40.826  3068  3068 I AndroidRuntime: Using default boot image
+12-29 12:25:40.826  3068  3068 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:40.879  3068  3068 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:40.885  3068  3068 D AndroidRuntime: Shutting down VM
+12-29 12:25:41.861  3082  3082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:41.863  3082  3082 I AndroidRuntime: Using default boot image
+12-29 12:25:41.863  3082  3082 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:41.924  3082  3082 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:41.927   502   588 D InputDispatcher: Waiting to send key to Window{5fc7bd8 u0 fish.wonder.tvremote/fish.wonder.tvremote.ScreenActivity} because there are unprocessed events that may cause focus to change
+12-29 12:25:41.927  3082  3082 D AndroidRuntime: Shutting down VM
+12-29 12:25:42.805  3096  3096 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:42.806  3096  3096 I AndroidRuntime: Using default boot image
+12-29 12:25:42.806  3096  3096 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:42.884  3096  3096 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:43.179  3096  3096 D AndroidRuntime: Shutting down VM
+12-29 12:25:44.096  3110  3110 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:44.103  3110  3110 I AndroidRuntime: Using default boot image
+12-29 12:25:44.103  3110  3110 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:44.203  3110  3110 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:44.219  3110  3110 D AndroidRuntime: Shutting down VM
+12-29 12:25:45.174  3124  3124 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:45.175  3124  3124 I AndroidRuntime: Using default boot image
+12-29 12:25:45.175  3124  3124 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:45.267  3124  3124 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:45.281  3124  3124 D AndroidRuntime: Shutting down VM
+12-29 12:25:46.197  3137  3137 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:46.198  3137  3137 I AndroidRuntime: Using default boot image
+12-29 12:25:46.198  3137  3137 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:46.272  3137  3137 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:46.276  3137  3137 D AndroidRuntime: Shutting down VM
+12-29 12:25:47.199  3152  3152 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:47.216  3152  3152 I AndroidRuntime: Using default boot image
+12-29 12:25:47.216  3152  3152 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:47.295  3152  3152 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:47.421  3152  3152 D AndroidRuntime: Shutting down VM
+12-29 12:25:51.802  3210  3210 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:51.804  3210  3210 I AndroidRuntime: Using default boot image
+12-29 12:25:51.804  3210  3210 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:51.887  3210  3210 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:52.008  3210  3210 D AndroidRuntime: Shutting down VM
+12-29 12:25:53.575  3225  3225 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:53.577  3225  3225 I AndroidRuntime: Using default boot image
+12-29 12:25:53.577  3225  3225 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:53.655  3225  3225 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:53.658  3225  3225 D AndroidRuntime: Shutting down VM
+12-29 12:25:53.667  3225  3237 I AndroidRuntime: NOTE: attach of thread 'Binder:3225_1' failed
+12-29 12:25:55.179  3241  3241 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:55.182  3241  3241 I AndroidRuntime: Using default boot image
+12-29 12:25:55.182  3241  3241 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:55.266  3241  3241 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:55.525  3241  3241 D AndroidRuntime: Shutting down VM
+12-29 12:25:59.186  3271  3271 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:25:59.187  3271  3271 I AndroidRuntime: Using default boot image
+12-29 12:25:59.187  3271  3271 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:25:59.261  3271  3271 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:25:59.527  3271  3271 D AndroidRuntime: Shutting down VM
+12-29 12:26:01.300  3284  3284 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:26:01.302  3284  3284 I AndroidRuntime: Using default boot image
+12-29 12:26:01.302  3284  3284 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:26:01.489  3284  3284 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:26:01.750  3284  3284 D AndroidRuntime: Shutting down VM
+12-29 12:26:11.017  2764  2796 I TVRemote: don't play here: []
+12-29 12:26:15.821  2764  2800 I TVRemote: List: 0 of 3 don't play here
+12-29 12:26:22.834   502   530 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.PlayerActivity (has extras)} from uid 0
+12-29 12:26:23.239   502   965 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2764 clientId=android.media.AudioManager@c61187d callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
+12-29 12:26:23.574   502   540 D ArtManagerInternalImpl: /data/misc/iorapd/fish.wonder.tvremote/40/fish.wonder.tvremote.PlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-29 12:26:23.574   502   540 I ActivityTaskManager: Displayed fish.wonder.tvremote/.PlayerActivity: +738ms
+12-29 12:26:37.655  3428  3428 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:26:37.657  3428  3428 I AndroidRuntime: Using default boot image
+12-29 12:26:37.657  3428  3428 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:26:37.707  3428  3428 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:26:37.755  3428  3428 D AndroidRuntime: Shutting down VM
+12-29 12:26:38.502   502   793 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{add4052 u0 fish.wonder.tvremote/.PlayerActivity t11 f}}
+12-29 12:26:45.676   502   793 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.PlayerActivity (has extras)} from uid 0
+12-29 12:26:46.176   502   793 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2764 clientId=android.media.AudioManager@7806f85 callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
+12-29 12:26:46.347   502   540 D ArtManagerInternalImpl: /data/misc/iorapd/fish.wonder.tvremote/40/fish.wonder.tvremote.PlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-29 12:26:46.348   502   540 I ActivityTaskManager: Displayed fish.wonder.tvremote/.PlayerActivity: +670ms
+12-29 12:27:04.517   502  2117 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2764 clientId=android.media.AudioManager@7806f85 callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
+12-29 12:27:07.339   502  2117 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fish.wonder.tvremote/.PlayerActivity (has extras)} from uid 0
+12-29 12:27:07.364   502   529 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2764 clientId=android.media.AudioManager@7806f85 callingPack=fish.wonder.tvremote req=1 flags=0x0 sdk=28
+12-29 12:27:40.407  3642  3642 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 12:27:40.409  3642  3642 I AndroidRuntime: Using default boot image
+12-29 12:27:40.409  3642  3642 I AndroidRuntime: Leaving lock profiling enabled
+12-29 12:27:40.467  3642  3642 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 12:27:40.540  3642  3642 D AndroidRuntime: Shutting down VM
+12-29 12:27:41.287   502   793 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{42f2685 u0 fish.wonder.tvremote/.PlayerActivity t12 f}}
