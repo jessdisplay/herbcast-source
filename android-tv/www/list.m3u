@@ -1,7 +1,0 @@
-#EXTM3U
-#EXTINF:-1 group-title="Test",Herbcast test picture
-http://10.0.2.2:8399/t.m3u8?0
-#EXTINF:-1 group-title="Test",Pittsburgh Penguins test
-http://10.0.2.2:8399/t.m3u8?1
-#EXTINF:-1 group-title="Test",Snake test
-http://10.0.2.2:8399/t.m3u8?2
