@@ -48,6 +48,12 @@ final class Channels {
             if (keep.length() > 0) groups.put(all.getJSONObject(g).put("items", keep));
         }
         for (int i = 0; i < mine.length(); i++) groups.put(Playlists.shown(mine.getJSONObject(i)));
+        try {
+            JSONArray provider = XtreamStore.groups(dir);
+            for (int i = 0; i < provider.length(); i++) groups.put(provider.getJSONObject(i));
+        } catch (IOException e) {
+            // Keep built-in and free-playlist channels available if provider storage cannot be opened.
+        }
         JSONArray liked = favs(dir), fav = new JSONArray(), out = new JSONArray();
         for (int f = 0; f < liked.length(); f++) for (int g = 0; g < groups.length(); g++) {
             JSONArray l = groups.getJSONObject(g).getJSONArray("items");
@@ -70,7 +76,12 @@ final class Channels {
         }
         for (int g = 0; g < out.length(); g++) {
             JSONArray l = out.getJSONObject(g).getJSONArray("items");
-            for (int i = 0; i < l.length(); i++) if (theirs.contains(l.getJSONObject(i).getString("id"))) l.getJSONObject(i).put("url", "playlist");
+            for (int i = 0; i < l.length(); i++) {
+                JSONObject channel = l.getJSONObject(i);
+                String id = channel.getString("id");
+                if (theirs.contains(id)) channel.put("url", "playlist");
+                else if (id.startsWith("x") && channel.has("url")) channel.put("url", "provider");
+            }
         }
         return out;
     }
