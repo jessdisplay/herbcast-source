@@ -21,7 +21,14 @@ jobs:
       - name: Install Android build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y openjdk-21-jdk-headless aapt dalvik-exchange zipalign apksigner android-sdk-platform-23
+          sudo apt-get install -y openjdk-21-jdk-headless aapt dalvik-exchange zipalign apksigner android-sdk-platform-23 libandroid-json-java
+
+      - name: Test Xtream adapter against a mock provider
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/xtream-test
+          javac --release 8 -cp /usr/share/java/com.android.json.jar -d /tmp/xtream-test "03 Source code/core/fish/wonder/tvremote/Xtream.java" "05 Tests/XtreamTest.java"
+          java -cp /tmp/xtream-test:/usr/share/java/com.android.json.jar fish.wonder.tvremote.XtreamTest
 
       - name: Build and sign APK
         env:
