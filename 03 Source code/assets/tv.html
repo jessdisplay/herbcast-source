@@ -370,7 +370,8 @@ function key(w,held){
   if(zone==='tabs'){
     if(w==='left')tab=Math.max(0,tab-1);if(w==='right')tab=Math.min(TABS.length-1,tab+1);
     if((w==='left'||w==='right')&&tab<4)show(VIEWS[tab]);
-    if(w==='ok'&&tab===4&&!held){location.href='herbcast://phone';return true}\n    if(w==='ok'&&tab===5&&!held){return tx({do:'provider'})}
+    if(w==='ok'&&tab===4&&!held){location.href='herbcast://phone';return true}
+    if(w==='ok'&&tab===5&&!held){return tx({do:'provider'})}
     if(w==='down'||w==='ok'){tab=VIEWS.indexOf(view);if(view==='home'){if(rows.length)zone='rows'}else if(view==='live'){if(guide.length)zone='kinds'}else if(view==='epg'){if(lined.length){zone='lines';when=0}}else if(taped.length)zone='tapes'}
     if(w==='back'){if(view==='home')return false;show('home');zone=rows.length?'rows':'tabs'}
   }else if(zone==='rows'){
