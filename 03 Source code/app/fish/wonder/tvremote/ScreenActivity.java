@@ -145,6 +145,12 @@ public final class ScreenActivity extends Activity {
         if (web != null) web.onResume();
     }
 
+    @Override protected void onResume() {
+        super.onResume();
+        // Provider setup runs as a separate TV activity. Refresh the channel feed when it closes.
+        if (web != null) web.reload();
+    }
+
     @Override protected void onStop() {
         if (web != null) web.onPause();
         super.onStop();
