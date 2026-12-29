@@ -13,13 +13,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/**
- * Client for provider-authorised Xtream Codes compatible APIs.
- *
- * Credentials are supplied separately from the server URL and are never written
- * into logs or error messages. Callers are responsible for storing credentials
- * in app-private storage and for presenting the returned channels to the player.
- */
+/** Client for a provider-authorised Xtream Codes compatible API. */
 final class Xtream {
     static final class Account {
         final String username, status, expiry;
@@ -47,9 +41,9 @@ final class Xtream {
             this.id = id; this.name = name; this.logo = logo;
             this.categoryId = categoryId; this.streamUrl = streamUrl;
         }
+        /** Safe metadata only. Never serialise the credential-bearing stream URL. */
         JSONObject json() throws JSONException {
-            JSONObject o = new JSONObject().put("id", id).put("name", name)
-                .put("url", streamUrl).put("note", categoryId);
+            JSONObject o = new JSONObject().put("id", id).put("name", name).put("note", categoryId);
             if (!logo.isEmpty() && logo.startsWith("https://")) o.put("logo", logo);
             return o;
         }
@@ -92,8 +86,7 @@ final class Xtream {
 
     List<Channel> liveStreams(String categoryId) throws IOException, JSONException {
         String action = "action=get_live_streams";
-        if (categoryId != null && !categoryId.isEmpty())
-            action += "&category_id=" + enc(categoryId);
+        if (categoryId != null && !categoryId.isEmpty()) action += "&category_id=" + enc(categoryId);
         JSONArray rows = array(action);
         if (rows == null) throw new IOException("The provider did not return live TV channels.");
         List<Channel> out = new ArrayList<>();
@@ -134,8 +127,7 @@ final class Xtream {
                 ByteArrayOutputStream out = new ByteArrayOutputStream();
                 byte[] buffer = new byte[16384];
                 for (int n; (n = in.read(buffer)) > 0;) {
-                    if (out.size() + n > 12 * 1024 * 1024)
-                        throw new IOException("Provider response is too large.");
+                    if (out.size() + n > 12 * 1024 * 1024) throw new IOException("Provider response is too large.");
                     out.write(buffer, 0, n);
                 }
                 return new String(out.toByteArray(), StandardCharsets.UTF_8);
@@ -145,3 +137,15 @@ final class Xtream {
         }
     }
 
+    private static String enc(String s) {
+        try { return URLEncoder.encode(s, "UTF-8"); }
+        catch (java.io.UnsupportedEncodingException e) { throw new IllegalStateException(e); }
+    }
+
+    private static String clean(String s, int max) {
+        if (s == null) return "Channel";
+        String v = s.replaceAll("[\\p{Cntrl}]", "").trim();
+        if (v.isEmpty()) return "Channel";
+        return v.length() > max ? v.substring(0, max) : v;
+    }
+}
