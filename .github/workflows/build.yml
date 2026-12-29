@@ -71,6 +71,8 @@ jobs:
   emulator-smoke:
     needs: build
     runs-on: ubuntu-24.04
+    env:
+      ANDROID_I_WANT_MY_TCG: 'yes'
     timeout-minutes: 20
     steps:
       - name: Download signed APK
