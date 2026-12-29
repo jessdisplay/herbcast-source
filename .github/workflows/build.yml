@@ -8,6 +8,10 @@ on:
       - '.github/workflows/build.yml'
   workflow_dispatch:
 
+concurrency:
+  group: herbcast-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
