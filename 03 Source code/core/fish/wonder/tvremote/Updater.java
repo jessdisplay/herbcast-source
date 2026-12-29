@@ -14,8 +14,8 @@ import org.json.JSONObject;
  * Android itself refuses any file that isn't signed with the same key as the app already installed.
  */
 final class Updater {
-    static String news = "https://api.github.com/repos/jessdisplay/bloom-phone-test/contents/latest.json?ref=tv-remote";
-    static String files = "https://raw.githubusercontent.com/jessdisplay/bloom-phone-test/tv-remote/";
+    static String news = "https://api.github.com/repos/jessdisplay/herbcast-source/contents/deploy/latest.json?ref=feature/xtream-provider-support";
+    static String files = "https://raw.githubusercontent.com/jessdisplay/herbcast-source/feature/xtream-provider-support/deploy/";
     static long gap = 120_000_000_000L;
 
     private final Platform os;
