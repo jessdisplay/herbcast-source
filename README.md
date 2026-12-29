@@ -47,7 +47,7 @@ The result is `03 Source code/out/Herbcast.apk`. Raise `versionCode` in `Android
 
 The `feature/xtream-provider-support` branch adds a TV-side login for authorised Xtream-compatible IPTV providers. Open the **IPTV provider** control in the phone remote; the login screen opens on the TV so the provider username and password are not sent through the phone's local web interface.
 
-The current scope is live TV categories and live streams. Provider data is encrypted on the TV with Android Keystore. The phone channel feed receives safe channel metadata, not credential-bearing stream URLs. The existing free M3U playlist feature remains separate.
+The current scope is live TV categories and live streams, plus an automatically curated **Top Picks** row for recognised premium sports and movie networks such as Fox Sports and Showtime. When duplicate channel qualities exist, the shortlist prefers the best available quality. Provider data is encrypted on the TV with Android Keystore. The phone channel feed receives safe channel metadata, not credential-bearing stream URLs. The existing free M3U playlist feature remains separate.
 
 Movies/VOD, series, catch-up, provider EPG and multiple saved provider profiles are not included in this first integration. Real-provider authentication and playback still need a provider account for final verification. See [XTREAM_PROVIDER_SUPPORT.md](03%20Source%20code/XTREAM_PROVIDER_SUPPORT.md) for the implementation and test scope.
 
