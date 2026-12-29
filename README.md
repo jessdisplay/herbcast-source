@@ -83,4 +83,6 @@ Known fault: if the TV's debug bridge hangs, one press can be lost (`e25.py`, st
 
 ## How it updates
 
-The app reads `latest.json` on the `tv-remote` branch of the public `bloom-phone-test` repository, then downloads and installs the file it names. Nothing in this repository publishes anything.
+The 5.9.2 app reads `deploy/latest.json` on the `feature/xtream-provider-support` branch of this repository, verifies the APK's SHA-256, then downloads and installs the file it names. CI publishes the signed APK after the emulator smoke test succeeds.
+
+The first move from an already-installed 5.9.1 build must be installed manually because that older build still checks the previous `bloom-phone-test` update feed. Once 5.9.2 is installed, subsequent updates use this repository's hosted feed.
