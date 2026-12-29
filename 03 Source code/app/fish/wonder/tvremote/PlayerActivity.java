@@ -206,6 +206,24 @@ public final class PlayerActivity extends Activity implements SurfaceHolder.Call
                 JSONObject c = list.get(at);
                 if (c.has("ua")) h.put("User-Agent", c.optString("ua"));
                 url = c.optString("url");
+                if (url.equals("provider") && c.optString("id").startsWith("x")) {
+                    try {
+                        JSONArray saved = XtreamStore.channels(getFilesDir());
+                        for (int i = 0; i < saved.length(); i++) {
+                            JSONObject provider = saved.getJSONObject(i);
+                            if (provider.optString("id").equals(c.optString("id"))) {
+                                url = provider.optString("url");
+                                break;
+                            }
+                        }
+                    } catch (IOException | JSONException e) {
+                        Log.w("TVRemote", "Could not load the saved provider stream.", e);
+                    }
+                }
+                if (url.isEmpty() || url.equals("provider")) {
+                    again();
+                    return;
+                }
             }
             p.setDataSource(this, Uri.parse(url), h);
             p.prepareAsync();
