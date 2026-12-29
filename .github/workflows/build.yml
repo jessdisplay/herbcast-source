@@ -2,7 +2,7 @@ name: Build Herbcast APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/xtream-provider-support]
     paths:
       - '03 Source code/**'
       - '.github/workflows/build.yml'
