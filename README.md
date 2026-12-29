@@ -43,6 +43,16 @@ bash "03 Source code/build.sh"
 
 The result is `03 Source code/out/Herbcast.apk`. Raise `versionCode` in `AndroidManifest.xml` for every release: Android refuses an older or equal number.
 
+## IPTV provider support
+
+The `feature/xtream-provider-support` branch adds a TV-side login for authorised Xtream-compatible IPTV providers. Open the **IPTV provider** control in the phone remote; the login screen opens on the TV so the provider username and password are not sent through the phone's local web interface.
+
+The current scope is live TV categories and live streams. Provider data is encrypted on the TV with Android Keystore. The phone channel feed receives safe channel metadata, not credential-bearing stream URLs. The existing free M3U playlist feature remains separate.
+
+Movies/VOD, series, catch-up, provider EPG and multiple saved provider profiles are not included in this first integration. Real-provider authentication and playback still need a provider account for final verification. See [XTREAM_PROVIDER_SUPPORT.md](03%20Source%20code/XTREAM_PROVIDER_SUPPORT.md) for the implementation and test scope.
+
+The CI workflow builds and signs the APK, then installs it on an Android emulator and checks the app and provider setup screen launch. The TV's phone-remote address is served by the TV itself on the local network (port 8377) and is displayed as a QR code by Herbcast; it is not a permanent public cloud URL.
+
 ## Folders
 
 - `03 Source code`: `core` is plain Java (web server, channels, playlists, guide, recorder, updater). `app` is the Android part (service, player, TV screen). `assets` holds the phone page (`index.html`), the TV screen (`tv.html`) and the channel list. `res` holds icons. `stub` holds one class that is newer than SDK 23. `test` runs the server on a desktop.
