@@ -105,6 +105,9 @@ img{display:block}
 .putt::after{content:"";position:absolute;right:2rem;bottom:-.4rem;width:2rem;height:.6rem;border-radius:50%;background:#000;border:.15rem solid rgba(255,255,255,.5)}
 .putt i{position:absolute;z-index:1;left:0;bottom:0;width:.9rem;height:.9rem;border-radius:50%;background:#fff;animation:roll 4.5s cubic-bezier(.2,.7,.3,1) infinite}
 @keyframes roll{0%,12%{transform:none;opacity:1}62%{transform:translateX(20.6rem)}80%,90%{transform:translateX(20.3rem);opacity:1}96%,to{transform:translateX(20.3rem);opacity:0}}
+/* Startup diagnostics stay visible if the TV browser fails before the app draws. */
+#boot{position:fixed;z-index:99;inset:0;background:#08090c;color:#fff;display:flex;align-items:center;justify-content:center;padding:5rem;font:2rem/1.5 Roboto,system-ui,sans-serif;text-align:center}
+#boot small{display:block;margin-top:1rem;color:#b8bbc4;font-size:1.3rem;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -117,6 +120,23 @@ img{display:block}
 <div id="recs"><div id="tapes"><div></div></div><p class="bare"></p></div>
 <div id="shade"><div id="menu"></div></div>
 <div id="toast" role="status"></div>
+<div id="boot">Starting Herbcast…<small id="boot-detail">Loading the TV interface</small></div>
+<script>
+/* This deliberately uses old-style JavaScript so even older TV WebViews can report startup errors. */
+(function(){
+  function report(message, line) {
+    var box = document.getElementById("boot");
+    var detail = document.getElementById("boot-detail");
+    if (box && detail) {
+      box.firstChild.nodeValue = "Herbcast could not start";
+      detail.textContent = String(message || "Unknown page error") + (line ? " (line " + line + ")" : "");
+      box.style.display = "flex";
+    }
+  }
+  window.onerror = function(message, source, line) { report(message, line); return false; };
+  window.addEventListener("unhandledrejection", function(event) { report(event.reason && event.reason.message ? event.reason.message : event.reason, 0); });
+})();
+</script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -390,6 +410,7 @@ addEventListener('keydown',e=>{const w={ArrowUp:'up',ArrowDown:'down',ArrowLeft:
 addEventListener('resize',draw);
 function tick(){const d=new Date();$('#clock').textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0')+(d.getHours()<12?' am':' pm')}
 setInterval(()=>{tick();if(view==='epg'&&new Date().getSeconds()<5)draw()},5000);tick();build();connect();
+var startupNotice=document.getElementById('boot');if(startupNotice)startupNotice.style.display='none';
 </script>
 </body>
 </html>
