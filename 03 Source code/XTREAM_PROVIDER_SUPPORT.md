@@ -2,24 +2,33 @@
 
 Development branch: `feature/xtream-provider-support`
 
-## Integration contract
+## Implemented
 
-The provider adapter uses the standard Xtream Codes-compatible `player_api.php` interface:
+The TV-side **IPTV provider** screen is opened from the new control on the phone remote. Provider details are entered on the TV itself; they are not sent through the phone remote.
 
-- Authenticate with a server URL, username and password supplied in separate fields.
-- Read account status from `user_info`.
-- Read live categories from `action=get_live_categories`.
-- Read live streams from `action=get_live_streams`, optionally filtered by category.
-- Build stream URLs only inside the app. Provider usernames and passwords must not be embedded in channel JSON, web responses, logs, screenshots or test artifacts.
+The adapter uses the common Xtream Codes-compatible `player_api.php` interface:
 
-## Current implementation status
+- Authenticate with the provider server address, username and password.
+- Check the account's `user_info` authentication and status fields.
+- Load live categories with `action=get_live_categories`.
+- Load live channels with `action=get_live_streams`.
+- Group channels by provider category and add them to Herbcast's existing channel catalogue.
+- Play the provider stream from the TV's player.
 
-`Xtream.java` contains the initial API client and response models. It handles the common JSON-object authentication response and JSON-array category/stream responses, URL-encodes credentials, applies connection/read timeouts, and limits response size.
+Provider details and credential-bearing stream URLs are encrypted at rest using an AES-GCM key held by Android Keystore. Removing the provider deletes the encrypted data and its Keystore key. The phone's `/channels.json` response receives only the non-secret channel metadata and a `provider` marker, never the stream URL. Provider stream errors are logged without dumping the URL.
 
-This is an integration foundation, not a finished user-facing provider login. Remaining work includes encrypted credential storage using Android Keystore, provider add/remove UI, channel/category integration, playback resolution without exposing credentials to the local web remote, mock-provider tests, and emulator playback verification.
+The adapter URL-encodes credentials, applies connect/read timeouts, limits response size, and accepts the common JSON response shapes.
 
-## Compatibility notes
+## Current scope and limitations
 
-Xtream-compatible services are not perfectly standardised. Some providers differ in URL paths, authentication responses, stream extensions, category metadata, and TLS configuration. Real-provider compatibility must be verified with a provider account that the user is authorised to use.
+This first integration supports **live TV categories and live streams**. It does not yet implement provider movies/VOD, series, catch-up, provider EPG, multi-provider profiles, or automatic credential renewal. The existing free M3U playlist flow remains separate.
 
-Only use services and streams the account holder is authorised to access. No provider credentials are included in this repository.
+Xtream-compatible services are not perfectly standardised. Providers can differ in authentication responses, URL paths, TLS, category metadata and stream formats. The current implementation supports the common `ts`, `m3u8` and `mp4` live-stream extensions. Compatibility with a real provider still needs to be confirmed using an account the user is authorised to use.
+
+Prefer HTTPS provider endpoints. If a provider only offers HTTP, the provider login and stream credentials travel over that provider's unencrypted connection.
+
+## Testing status
+
+The CI workflow builds and signs the APK, then installs and launches it on an Android emulator. It also opens the provider setup screen and captures emulator evidence. This verifies compilation, installation and screen launch; it does not by itself prove authentication against a real IPTV provider or successful playback from a real stream.
+
+No real provider credentials are included in this repository, build workflow, screenshots or test artifacts.
