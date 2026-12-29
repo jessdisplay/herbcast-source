@@ -23,6 +23,20 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y openjdk-21-jdk-headless aapt dalvik-exchange zipalign apksigner android-sdk-platform-23 libandroid-json-java
 
+      - name: Check TV page JavaScript syntax
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("03 Source code/assets/tv.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, re.I | re.S)
+          if not scripts:
+              raise SystemExit("No inline TV page script found")
+          Path("/tmp/herbcast-tv.js").write_text("\\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/herbcast-tv.js
+
       - name: Test Xtream adapter against a mock provider
         run: |
           set -euo pipefail
@@ -49,7 +63,7 @@ jobs:
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: Herbcast-5.9.4-signed
+          name: Herbcast-5.9.5-signed
           path: 03 Source code/out/Herbcast.apk
           if-no-files-found: error
           retention-days: 14
@@ -62,7 +76,7 @@ jobs:
       - name: Download signed APK
         uses: actions/download-artifact@v4
         with:
-          name: Herbcast-5.9.4-signed
+          name: Herbcast-5.9.5-signed
           path: app
 
       - name: Install and launch on Android emulator
@@ -112,7 +126,7 @@ jobs:
       - name: Download signed APK
         uses: actions/download-artifact@v4
         with:
-          name: Herbcast-5.9.4-signed
+          name: Herbcast-5.9.5-signed
           path: app
 
       - name: Publish stable updater files
@@ -125,16 +139,16 @@ jobs:
             exit 0
           fi
           mkdir -p deploy
-          cp app/Herbcast.apk deploy/Herbcast-5.9.4.apk
-          SHA256="$(sha256sum deploy/Herbcast-5.9.4.apk | cut -d ' ' -f 1)"
-          printf '{"code":31,"name":"5.9.4","file":"Herbcast-5.9.4.apk","sha256":"%s"}\n' "$SHA256" > deploy/latest.json
+          cp app/Herbcast.apk deploy/Herbcast-5.9.5.apk
+          SHA256="$(sha256sum deploy/Herbcast-5.9.5.apk | cut -d ' ' -f 1)"
+          printf '{"code":31,"name":"5.9.5","file":"Herbcast-5.9.5.apk","sha256":"%s"}\n' "$SHA256" > deploy/latest.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f deploy/Herbcast-5.9.4.apk
+          git add -f deploy/Herbcast-5.9.5.apk
           git add deploy/latest.json
           if git diff --cached --quiet; then
             echo "Updater files already match this build."
           else
-            git commit -m "Publish Herbcast 5.9.4 provider preview"
+            git commit -m "Publish Herbcast 5.9.5 provider preview"
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
