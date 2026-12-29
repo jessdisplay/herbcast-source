@@ -98,6 +98,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  # Publish the permanent updater files only after both the build and emulator checks pass.
   publish-preview:
     needs: [build, emulator-smoke]
     if: github.ref == 'refs/heads/feature/xtream-provider-support' && success()
