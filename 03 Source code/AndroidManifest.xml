@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fish.wonder.tvremote"
-    android:versionCode="28" android:versionName="5.9.1">
+    android:versionCode="31" android:versionName="5.9.4">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
@@ -33,6 +33,7 @@
         <data android:scheme="tvremote"/>
       </intent-filter>
     </activity>
+    <activity android:name=".ProviderActivity" android:exported="false" android:screenOrientation="landscape" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen"/>
     <activity android:name=".PlayerActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="landscape"
         android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:excludeFromRecents="true" android:taskAffinity="fish.wonder.tvremote.player"
         android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|uiMode"/>

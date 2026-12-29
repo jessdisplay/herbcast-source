@@ -309,7 +309,7 @@ input::placeholder{color:var(--faint)}
   <form id="typing" class="field"><input id="words" placeholder="Type here" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="send" aria-label="Text for the TV"></form>
   <div class="grid"><button id="send">Send</button><button data-hold="67">Delete</button><button data-key="66">Enter</button></div></section>
  <section class="sheet half" id="more" role="dialog"><h2>More<button data-close>Done</button></h2>
-  <div class="grid"><button data-key="89" aria-label="Rewind"><svg class="i"><use href="#i-rew"/></svg></button><button data-key="90" aria-label="Fast forward"><svg class="i"><use href="#i-ff"/></svg></button><button data-key="176">Settings</button>
+  <div class="grid"><button data-key="89" aria-label="Rewind"><svg class="i"><use href="#i-rew"/></svg></button><button data-key="90" aria-label="Fast forward"><svg class="i"><use href="#i-ff"/></svg></button><button data-key="176">Settings</button><button data-provider>IPTV provider</button>
    <button data-key="243">HDMI 1</button><button data-key="244">HDMI 2</button><button data-key="245">HDMI 3</button><button data-key="178">Source</button><button data-key="170">Live TV</button><button data-key="172">Guide</button></div>
   <div class="grid" id="digits"></div>
   <div class="grid" id="bed"></div>
@@ -412,6 +412,7 @@ const FREE=[['ABC iview','au.net.abc.iview','5 live channels'],['SBS On Demand',
 let guide=[],kind='';const chan=id=>{for(const g of guide)for(const c of g.items)if(c.id===id)return c};
 const recent=()=>{try{return JSON.parse(localStorage.recent||'[]').map(chan).filter(Boolean)}catch(e){return[]}};
 let lists=-1;function loadGuide(){fetch('/channels.json').then(r=>r.json()).then(g=>{guide=g;if(kind&&kind[0]!=='#'&&!g.some(x=>x.name===kind))kind='';const l=$('#link');if(l&&document.activeElement===l)l.onblur=()=>setTimeout(drawGuide,400);else drawGuide();draw();if($('#chan').classList.contains('on')&&open_)about(open_)}).catch(()=>{lists=-1})}
+setInterval(()=>{if(!document.hidden)loadGuide()},30000);
 function tune(c){
   try{localStorage.recent=JSON.stringify([c.id,...recent().map(x=>x.id).filter(i=>i!==c.id)].slice(0,4))}catch(e){}
   after=null;tx({do:'tune',text:c.id});go('remote');drawGuide();
@@ -686,6 +687,7 @@ try{wantLive=!!localStorage.live}catch(e){}
 /* keep sheets above the phone's keyboard */
 const vv=window.visualViewport;if(vv){const fit=()=>{const k=Math.max(0,innerHeight-vv.height);document.documentElement.style.setProperty('--kb',(k>90?k:0)+'px');scrollTo(0,0)};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
 connect();
+document.addEventListener('click',e=>{if(e.target.closest('[data-provider]'))tx({do:'provider'})});
 </script>
 </body>
 </html>
