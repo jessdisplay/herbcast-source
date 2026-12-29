@@ -9,9 +9,11 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -70,6 +72,15 @@ final class Channels {
     static JSONArray pageGroups(byte[] list, File dir) throws JSONException {
         Set<String> theirs = new HashSet<>();
         JSONArray mine = Playlists.all(dir), out = new JSONArray(groups(list, dir).toString());
+        JSONArray picks = topPicks(out);
+        if (picks.length() > 0) {
+            JSONArray arranged = new JSONArray();
+            int start = out.length() > 0 && out.getJSONObject(0).optBoolean("fav") ? 1 : 0;
+            if (start == 1) arranged.put(out.getJSONObject(0));
+            arranged.put(new JSONObject().put("name", "Top Picks").put("items", picks));
+            for (int g = start; g < out.length(); g++) arranged.put(out.getJSONObject(g));
+            out = arranged;
+        }
         for (int p = 0; p < mine.length(); p++) {
             JSONArray l = mine.getJSONObject(p).getJSONArray("items");
             for (int i = 0; i < l.length(); i++) theirs.add(l.getJSONObject(i).getString("id"));
@@ -84,6 +95,75 @@ final class Channels {
             }
         }
         return out;
+    }
+
+    /** Curates a short premium-TV shortlist from provider channel names, preferring HD/4K duplicates. */
+    private static JSONArray topPicks(JSONArray groups) throws JSONException {
+        Map<String, JSONObject> best = new java.util.HashMap<>();
+        for (int g = 0; g < groups.length(); g++) {
+            JSONArray items = groups.getJSONObject(g).getJSONArray("items");
+            for (int i = 0; i < items.length(); i++) {
+                JSONObject channel = items.getJSONObject(i);
+                if (!channel.optString("id").startsWith("x")) continue;
+                String name = channel.optString("name");
+                int rank = pickRank(name);
+                if (rank == 0) continue;
+                String key = pickKey(name);
+                JSONObject previous = best.get(key);
+                if (previous == null || quality(name) > quality(previous.optString("name")))
+                    best.put(key, channel);
+            }
+        }
+        List<JSONObject> sorted = new ArrayList<>(best.values());
+        Collections.sort(sorted, (a, b) -> {
+            int score = Integer.compare(pickRank(b.optString("name")), pickRank(a.optString("name")));
+            if (score != 0) return score;
+            score = Integer.compare(quality(b.optString("name")), quality(a.optString("name")));
+            return score != 0 ? score : a.optString("name").compareToIgnoreCase(b.optString("name"));
+        });
+        JSONArray out = new JSONArray();
+        for (int i = 0; i < sorted.size() && i < 30; i++)
+            out.put(new JSONObject(sorted.get(i).toString()));
+        return out;
+    }
+
+    private static int pickRank(String raw) {
+        String n = raw.toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9+]+", " ").trim();
+        if (n.contains("FOX SPORTS")) return 140;
+        if (n.contains("SHOWTIME")) return 140;
+        if (n.matches(".*\\bESPN\\b.*")) return 132;
+        if (n.matches(".*\\bHBO\\b.*")) return 132;
+        if (n.contains("BEIN SPORTS")) return 128;
+        if (n.contains("SKY SPORTS")) return 124;
+        if (n.contains("CINEMAX")) return 122;
+        if (n.contains("STARZ")) return 118;
+        if (n.contains("TNT SPORTS")) return 116;
+        if (n.contains("DAZN")) return 112;
+        if (n.matches(".*\\bMGM\\b.*")) return 110;
+        if (n.contains("SKY CINEMA")) return 108;
+        if (n.contains("PARAMOUNT")) return 104;
+        if (n.contains("EUROSPORT")) return 102;
+        if (n.matches(".*\\bUFC\\b.*")) return 98;
+        if (n.matches(".*\\b(NBA|NFL|MLB|NHL)\\b.*")) return 94;
+        if (n.contains("FORMULA 1") || n.matches(".*\\bF1\\b.*") || n.contains("MOTOGP")) return 92;
+        if (n.matches(".*\\bAMC\\b.*")) return 86;
+        if (n.matches(".*\\bTCM\\b.*")) return 82;
+        return 0;
+    }
+
+    private static String pickKey(String raw) {
+        return raw.toUpperCase(Locale.ROOT)
+            .replaceAll("\\b(UHD|FHD|HD|SD|4K|8K|HEVC|H265|H264|1080P|720P|2160P|50FPS|60FPS)\\b", " ")
+            .replaceAll("[^A-Z0-9]+", " ").trim();
+    }
+
+    private static int quality(String raw) {
+        String n = raw.toUpperCase(Locale.ROOT);
+        if (n.contains("4K") || n.contains("UHD") || n.contains("2160P")) return 4;
+        if (n.contains("FHD") || n.contains("1080P")) return 3;
+        if (n.matches(".*\\bHD\\b.*") || n.contains("720P")) return 2;
+        if (n.matches(".*\\bSD\\b.*")) return 1;
+        return 0;
     }
 
     static final String FAVS = "Favourites";
