@@ -96,7 +96,7 @@ final class Xtream {
             if (!streamId.matches("\\d+")) continue;
             String ext = row.optString("container_extension", "ts");
             if (!ext.matches("(?i)(ts|m3u8|mp4)")) ext = "ts";
-            String path = base + "/live/" + enc(username) + "/" + enc(password) + "/" + streamId + "." + ext;
+            String path = base + "/live/" + encPath(username) + "/" + encPath(password) + "/" + streamId + "." + ext;
             out.add(new Channel("x" + streamId, clean(row.optString("name"), 100),
                 row.optString("stream_icon", ""), row.optString("category_id", ""), path));
         }
@@ -141,6 +141,8 @@ final class Xtream {
         try { return URLEncoder.encode(s, "UTF-8"); }
         catch (java.io.UnsupportedEncodingException e) { throw new IllegalStateException(e); }
     }
+
+    private static String encPath(String s) { return enc(s).replace("+", "%20"); }
 
     private static String clean(String s, int max) {
         if (s == null) return "Channel";
