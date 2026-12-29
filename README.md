@@ -1,0 +1,75 @@
+# Herbcast 5.9.1 source
+
+Android TV app: a phone remote served from the TV, a channel list, a player and a TV screen.
+App id `fish.wonder.tvremote`, version code 28, min SDK 26, target SDK 28.
+
+This is the source of the published 5.9.1. A build from this folder gives the same app contents, file for file. Only the signature is missing.
+
+## Build
+
+There is no Gradle in this project. One script, `03 Source code/build.sh`, calls the Android tools directly.
+
+On Ubuntu 24.04:
+
+```sh
+sudo apt-get install openjdk-21-jdk-headless aapt dalvik-exchange zipalign apksigner android-sdk-platform-23
+bash "03 Source code/build.sh"
+```
+
+The result is `03 Source code/out/Herbcast-unsigned.apk`. If the Android 23 platform is somewhere else, set `ANDROID_JAR` to its `android.jar`.
+
+Versions used for 5.9.1:
+
+| Tool | Version |
+|---|---|
+| javac | 21.0.13 (compiles for Java 8) |
+| aapt | 1:14~beta1-2build3 |
+| dalvik-exchange | 10.0.0+r36-4 |
+| zipalign | 1:10.0.0+r36-1ubuntu2 |
+| apksigner | 31.0.2-1ubuntu1 |
+| android-sdk-platform-23 | 6.0.1+r72-6ubuntu1 |
+
+The app uses no third-party libraries. JSON support comes from Android itself.
+
+## Sign
+
+The key is not in this repository and must never be added. An update only installs over the old app if it is signed with the original key.
+
+```sh
+export HERBCAST_KEYSTORE=/path/to/sign.p12
+read -rs HERBCAST_KEYSTORE_PASSWORD && export HERBCAST_KEYSTORE_PASSWORD
+bash "03 Source code/build.sh"
+```
+
+The result is `03 Source code/out/Herbcast.apk`. Raise `versionCode` in `AndroidManifest.xml` for every release: Android refuses an older or equal number.
+
+## Folders
+
+- `03 Source code`: `core` is plain Java (web server, channels, playlists, guide, recorder, updater). `app` is the Android part (service, player, TV screen). `assets` holds the phone page (`index.html`), the TV screen (`tv.html`) and the channel list. `res` holds icons. `stub` holds one class that is newer than SDK 23. `test` runs the server on a desktop.
+- `04 Channel list`: the script that makes the channel list. It also needs public lists that are not included.
+- `05 Tests`: end-to-end tests against a stand-in TV.
+- `06 Logo`: the logo and the scripts that draw it.
+- `07 Filming and Android checks`: scripts that film the phone and TV together.
+
+## Test
+
+The tests expect the source at `/home/claude/tvapp` and the tests at `/home/claude/test`.
+
+```sh
+sudo apt-get install libandroid-json-java
+pip install playwright websockets cryptography numpy opencv-python-headless pillow && playwright install chromium
+mkdir -p "/home/claude" && ln -s "$PWD/03 Source code" /home/claude/tvapp && cp -r "05 Tests" /home/claude/test
+cd /home/claude/tvapp && mkdir -p out/t8 && javac --release 8 -cp /usr/share/java/com.android.json.jar -d out/t8 core/fish/wonder/tvremote/*.java test/fish/wonder/tvremote/*.java
+```
+
+Pair the desktop server with the stand-in TV once, then run a test, for example `python3 e33.py` in `/home/claude/test`:
+
+1. `echo yes > /tmp/allow; python3 mockadbd.py 5599`
+2. `ADBPORT=5599 APPV=28 java -cp /home/claude/tvapp/out/t8:/usr/share/java/com.android.json.jar fish.wonder.tvremote.Desk jc13`
+3. Open `http://localhost:8377`, press "Ask the TV", wait for the remote, then stop both programs.
+
+Known fault: if the TV's debug bridge hangs, one press can be lost (`e25.py`, step 5).
+
+## How it updates
+
+The app reads `latest.json` on the `tv-remote` branch of the public `bloom-phone-test` repository, then downloads and installs the file it names. Nothing in this repository publishes anything.

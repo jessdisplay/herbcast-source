@@ -1,0 +1,12 @@
+out/
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+.env
+*.apk
+*.idsig
+*.class
+__pycache__/
+05 Tests/*.out

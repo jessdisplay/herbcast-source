@@ -1,0 +1,53 @@
+#EXTM3U
+#EXTINF:-1 group-title="Mixed",US: Golf Channel SD
+http://localhost:8396/s/sp0.m3u8
+#EXTINF:-1 group-title="Mixed",US: Golf Channel HD
+http://localhost:8396/s/sp1.m3u8
+#EXTINF:-1 group-title="Mixed",US: Golf Channel 4K
+http://localhost:8396/s/sp2.m3u8
+#EXTINF:-1 group-title="Mixed",PGA Tour Live 1
+http://localhost:8396/s/sp3.m3u8
+#EXTINF:-1 group-title="Mixed",Cardinals.TV HD
+http://localhost:8396/s/sp4.m3u8
+#EXTINF:-1 group-title="Mixed",MLB Network HD
+http://localhost:8396/s/sp5.m3u8
+#EXTINF:-1 group-title="Mixed",Arizona Cardinals HD
+http://localhost:8396/s/sp6.m3u8
+#EXTINF:-1 group-title="Mixed",New England Patriots FHD
+http://localhost:8396/s/sp7.m3u8
+#EXTINF:-1 group-title="Mixed",NFL RedZone HD
+http://localhost:8396/s/sp8.m3u8
+#EXTINF:-1 group-title="Mixed",WBZ CBS Boston
+http://localhost:8396/s/sp9.m3u8
+#EXTINF:-1 group-title="Mixed",Pittsburgh Penguins FHD
+http://localhost:8396/s/sp10.m3u8
+#EXTINF:-1 group-title="Mixed",SportsNet Pittsburgh HD
+http://localhost:8396/s/sp11.m3u8
+#EXTINF:-1 group-title="Mixed",Seattle Kraken FHD
+http://localhost:8396/s/sp12.m3u8
+#EXTINF:-1 group-title="Mixed",KING 5 Seattle
+http://localhost:8396/s/sp13.m3u8
+#EXTINF:-1 group-title="Mixed",San Jose Sharks FHD
+http://localhost:8396/s/sp14.m3u8
+#EXTINF:-1 group-title="Mixed",Cronulla Sharks HD
+http://localhost:8396/s/sp15.m3u8
+#EXTINF:-1 group-title="Mixed",Hong Kong News HD
+http://localhost:8396/s/sp16.m3u8
+#EXTINF:-1 group-title="Mixed",Minnesota Wild FHD
+http://localhost:8396/s/sp17.m3u8
+#EXTINF:-1 group-title="Mixed",ESPN HD
+http://localhost:8396/s/sp18.m3u8
+#EXTINF:-1 group-title="Mixed",TNT HD
+http://localhost:8396/s/sp19.m3u8
+#EXTINF:-1 group-title="Mixed",ESPN Radio
+http://localhost:8396/s/sp20.m3u8
+#EXTINF:-1 group-title="Mixed",ABC Kids
+http://localhost:8396/s/sp21.m3u8
+#EXTINF:-1 group-title="Mixed",Snake Discovery HD
+http://localhost:8396/s/sp22.m3u8
+#EXTINF:-1 group-title="Mixed",Nat Geo Wild HD
+http://localhost:8396/s/sp23.m3u8
+#EXTINF:-1 group-title="Mixed",Crab Cakes Kitchen
+http://localhost:8396/s/sp24.m3u8
+#EXTINF:-1 group-title="Mixed",Food Network HD
+http://localhost:8396/s/sp25.m3u8

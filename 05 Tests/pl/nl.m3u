@@ -1,0 +1,3 @@
+#EXTM3U
+#EXTINF:-1 group-title="NL",Kanaal Een
+http://localhost:8396/s/3.m3u8

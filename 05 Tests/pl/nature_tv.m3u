@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 group-title="Nature",Outback Birds
+http://localhost:8396/s/1.m3u8
+#EXTINF:-1 group-title="Nature",Reef Life
+http://localhost:8396/s/2.m3u8

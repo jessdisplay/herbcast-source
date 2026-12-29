@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 group-title="TV",Paid One
+http://h.test/live/user1/pass1/101.ts
+#EXTINF:-1 group-title="TV",Paid Two
+http://h.test/get.php?username=a&password=b

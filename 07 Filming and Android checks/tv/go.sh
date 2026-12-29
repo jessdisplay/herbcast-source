@@ -1,0 +1,1 @@
+cd /home/user/tv; bash run.sh 400 & sleep 7; rm -f duo.mp4 duo.log; node duo.cjs > duo.log 2>&1 && ffmpeg -y -v error -f concat -safe 0 -i list.txt -vf "fps=30,scale=1080:-2,format=yuv420p" -c:v libx264 -crf 22 -preset veryfast -movflags +faststart t.mp4 >> duo.log 2>&1 && mv t.mp4 duo.mp4; echo done >> duo.log; wait
