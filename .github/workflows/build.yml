@@ -1,0 +1,86 @@
+name: Build and test Herbcast
+
+on:
+  push:
+    branches: [fix/tv-screen-and-live]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: herbcast-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that both pages can run
+        run: python3 "05 Tests/android/check_pages.py" "03 Source code/assets"
+      - name: Install Android build tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q openjdk-21-jdk-headless aapt dalvik-exchange zipalign apksigner android-sdk-platform-23
+      - name: Build and sign
+        env:
+          HERBCAST_KEYSTORE_BASE64: ${{ secrets.HERBCAST_KEYSTORE_BASE64 }}
+          HERBCAST_KEYSTORE_PASSWORD: ${{ secrets.HERBCAST_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          export HERBCAST_KEYSTORE="$RUNNER_TEMP/k.p12"
+          trap 'rm -f "$HERBCAST_KEYSTORE"' EXIT
+          (umask 077; printf '%s' "$HERBCAST_KEYSTORE_BASE64" | base64 --decode > "$HERBCAST_KEYSTORE")
+          env -u HERBCAST_KEYSTORE_BASE64 bash "03 Source code/build.sh"
+          sha256sum "03 Source code/out/Herbcast.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Herbcast-signed
+          path: 03 Source code/out/Herbcast.apk
+          if-no-files-found: error
+
+  android:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write   # saves the pictures to the test-evidence branch
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: android-tv, target: android-tv, arch: x86, profile: tv_1080p}
+          - {name: plain-android, target: default, arch: x86_64, profile: pixel_c}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: Herbcast-signed, path: app}
+      - name: Get the version that had the black screen
+        run: |
+          git fetch -q --depth 1 origin feature/xtream-provider-support
+          git show FETCH_HEAD:deploy/Herbcast-5.9.4.apk > app/old.apk
+      - name: Test tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install --break-system-packages -q websockets pillow
+      - name: Let the emulator use the processor's virtual machine support
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm; ls -l /dev/kvm
+      - name: Install and use Herbcast on Android 11
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: ${{ matrix.target }}
+          arch: ${{ matrix.arch }}
+          profile: ${{ matrix.profile }}
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: python3 "05 Tests/android/smoke.py" app/Herbcast.apk app/old.apk results
+      - name: Save the pictures and results
+        if: always()
+        run: |
+          [ -d results ] || exit 0
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          D="$RUNNER_TEMP/ev"; git clone -q --depth 1 -b test-evidence "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$D" 2>/dev/null || { git init -q -b test-evidence "$D"; git -C "$D" remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; }
+          rm -rf "$D/${{ matrix.name }}"; cp -r results "$D/${{ matrix.name }}"; echo "${{ github.sha }}" > "$D/${{ matrix.name }}/commit.txt"
+          cd "$D"; git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A; git commit -qm "Test evidence: ${{ matrix.name }}"
+          for i in 1 2 3; do git push -q origin test-evidence && break; git pull -q --rebase origin test-evidence; done
