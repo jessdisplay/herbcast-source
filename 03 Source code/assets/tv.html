@@ -121,7 +121,7 @@ img{display:block}
 'use strict';
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const rem=()=>innerWidth/96,GO='<svg viewBox="0 0 17 17"><path d="M3.4 1.9v13.2c0 .8.9 1.3 1.6.8l9.6-6.6c.6-.4.6-1.2 0-1.6L5 1.1c-.7-.5-1.6 0-1.6.8z"/></svg>';
-const ME='fish.wonder.tvremote',TABS=['Home','Live','Guide','Recordings','Add a phone'],VIEWS=['home','live','epg','recs'],W={wide:24,app:17,poster:12.4,chan:10},GAP=1.8,COLS=5,PX=12.6,PY=14.6,SEEN=79;
+const ME='fish.wonder.tvremote',TABS=['Home','Live','Guide','Recordings','Add a phone','IPTV setup'],VIEWS=['home','live','epg','recs'],W={wide:24,app:17,poster:12.4,chan:10},GAP=1.8,COLS=5,PX=12.6,PY=14.6,SEEN=79;
 const RUBES=['Rubes would still be looking for his ball.','Still quicker than Rubes lining up a putt.','Rubes says play through.'][Math.floor(Date.now()/864e5)%3];
 let apps=[],guide=[],feed=null,shows=new Map(),st=null,rows=[],view='home',zone='rows',tab=0,r=0,k=0,g=0,ws=null,feedRev=-1,lists=-1,feedWas='',appsWas='',guideWas='';
 const keep=(n,v)=>{try{if(v===undefined)return JSON.parse(localStorage[n]||'null');localStorage[n]=JSON.stringify(v)}catch(e){return null}};
@@ -350,7 +350,7 @@ function key(w,held){
   if(zone==='tabs'){
     if(w==='left')tab=Math.max(0,tab-1);if(w==='right')tab=Math.min(TABS.length-1,tab+1);
     if((w==='left'||w==='right')&&tab<4)show(VIEWS[tab]);
-    if(w==='ok'&&tab===4&&!held){location.href='herbcast://phone';return true}
+    if(w==='ok'&&tab===4&&!held){location.href='herbcast://phone';return true}\n    if(w==='ok'&&tab===5&&!held){return tx({do:'provider'})}
     if(w==='down'||w==='ok'){tab=VIEWS.indexOf(view);if(view==='home'){if(rows.length)zone='rows'}else if(view==='live'){if(guide.length)zone='kinds'}else if(view==='epg'){if(lined.length){zone='lines';when=0}}else if(taped.length)zone='tapes'}
     if(w==='back'){if(view==='home')return false;show('home');zone=rows.length?'rows':'tabs'}
   }else if(zone==='rows'){
