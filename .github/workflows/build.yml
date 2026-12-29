@@ -63,20 +63,20 @@ jobs:
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: Herbcast-5.9.5-signed
+          name: Herbcast-5.9.6-signed
           path: 03 Source code/out/Herbcast.apk
           if-no-files-found: error
           retention-days: 14
 
   emulator-smoke:
     needs: build
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Download signed APK
         uses: actions/download-artifact@v4
         with:
-          name: Herbcast-5.9.5-signed
+          name: Herbcast-5.9.6-signed
           path: app
 
       - name: Install and launch on Android emulator
@@ -84,7 +84,7 @@ jobs:
         with:
           api-level: 30
           target: default
-          arch: arm64-v8a
+          arch: x86_64
           profile: pixel_2
           emulator-boot-timeout: 900
           disable-animations: true
@@ -126,7 +126,7 @@ jobs:
       - name: Download signed APK
         uses: actions/download-artifact@v4
         with:
-          name: Herbcast-5.9.5-signed
+          name: Herbcast-5.9.6-signed
           path: app
 
       - name: Publish stable updater files
@@ -139,16 +139,16 @@ jobs:
             exit 0
           fi
           mkdir -p deploy
-          cp app/Herbcast.apk deploy/Herbcast-5.9.5.apk
-          SHA256="$(sha256sum deploy/Herbcast-5.9.5.apk | cut -d ' ' -f 1)"
-          printf '{"code":31,"name":"5.9.5","file":"Herbcast-5.9.5.apk","sha256":"%s"}\n' "$SHA256" > deploy/latest.json
+          cp app/Herbcast.apk deploy/Herbcast-5.9.6.apk
+          SHA256="$(sha256sum deploy/Herbcast-5.9.6.apk | cut -d ' ' -f 1)"
+          printf '{"code":31,"name":"5.9.6","file":"Herbcast-5.9.6.apk","sha256":"%s"}\n' "$SHA256" > deploy/latest.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f deploy/Herbcast-5.9.5.apk
+          git add -f deploy/Herbcast-5.9.6.apk
           git add deploy/latest.json
           if git diff --cached --quiet; then
             echo "Updater files already match this build."
           else
-            git commit -m "Publish Herbcast 5.9.5 provider preview"
+            git commit -m "Publish Herbcast 5.9.6 provider preview"
             git push origin "HEAD:$GITHUB_REF_NAME"
           fi
