@@ -56,10 +56,8 @@ jobs:
 
   emulator-smoke:
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: macos-14
     timeout-minutes: 20
-    env:
-      ANDROID_I_WANT_MY_TCG: 'yes'
     steps:
       - name: Download signed APK
         uses: actions/download-artifact@v4
@@ -72,7 +70,7 @@ jobs:
         with:
           api-level: 30
           target: default
-          arch: x86_64
+          arch: arm64-v8a
           profile: pixel_2
           emulator-boot-timeout: 900
           disable-animations: true
