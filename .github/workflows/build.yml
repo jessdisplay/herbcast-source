@@ -1,0 +1,48 @@
+name: Build Herbcast APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '03 Source code/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Android build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openjdk-21-jdk-headless aapt dalvik-exchange zipalign apksigner android-sdk-platform-23
+
+      - name: Build and sign APK
+        env:
+          HERBCAST_KEYSTORE_BASE64: ${{ secrets.HERBCAST_KEYSTORE_BASE64 }}
+          HERBCAST_KEYSTORE_PASSWORD: ${{ secrets.HERBCAST_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$HERBCAST_KEYSTORE_BASE64" || { echo "Missing HERBCAST_KEYSTORE_BASE64 secret"; exit 1; }
+          test -n "$HERBCAST_KEYSTORE_PASSWORD" || { echo "Missing HERBCAST_KEYSTORE_PASSWORD secret"; exit 1; }
+          KEYSTORE="$RUNNER_TEMP/herbcast-signing.p12"
+          trap 'rm -f "$KEYSTORE"' EXIT
+          printf '%s' "$HERBCAST_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          chmod 600 "$KEYSTORE"
+          export HERBCAST_KEYSTORE="$KEYSTORE"
+          bash "03 Source code/build.sh"
+          test -s "03 Source code/out/Herbcast.apk"
+
+      - name: Upload signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Herbcast-5.9.1-signed
+          path: 03 Source code/out/Herbcast.apk
+          if-no-files-found: error
+          retention-days: 14
