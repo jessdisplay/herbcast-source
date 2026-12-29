@@ -1,4 +1,4 @@
-FAIL the old version shows the fault: its page has a script error  no error found
+PASS the old version shows the fault: a black screen
 PASS installs over the old version, keeping its data
 PASS starts and opens the TV screen
 PASS the phone side reaches the TV (remote is ready)

@@ -1,13 +1,12 @@
-CLASSPATH='/data/app/~~k6bH6er8BtGfkSjlfph1gw==/fish.wonder.tvremote-T-oFm-KyThdxJOlQcfVeOA==/base.apk' app_process / fish.wonder.tvremote.Shell 2>&1
+CLASSPATH='/data/app/~~BYO8NjGJ5XXes00qqQ7XnQ==/fish.wonder.tvremote-K5mYRMNg3quvXvIUURk6Aw==/base.apk' app_process / fish.wonder.tvremote.Shell 2>&1
 cmd deviceidle whitelist +fish.wonder.tvremote; cmd appops set fish.wonder.tvremote RUN_ANY_IN_BACKGROUND allow
 setsid sh -c 'P=fish.wonder.tvremote; F=/data/local/tmp/herbcast.watch; echo $$ > $F; n=0; w=10; up() { if cat /proc/net/tcp > /dev/null 2>&1; then cat /proc/net/tcp /proc/net/tcp6 2> /dev/null | grep
 settings put global stay_on_while_plugged_in 7; settings put global wifi_sleep_policy 2
-CLASSPATH='/data/app/~~fZPRE1dToMIexSB_7IreRw==/fish.wonder.tvremote-uZjt__FjrRRqLb3gQaZGTg==/base.apk' app_process / fish.wonder.tvremote.Shell 2>&1
+CLASSPATH='/data/app/~~FoRhvsP_PMi7lkBwsBAdqg==/fish.wonder.tvremote-IXAyyGJJqdSprYBpl2HIPA==/base.apk' app_process / fish.wonder.tvremote.Shell 2>&1
 cmd deviceidle whitelist +fish.wonder.tvremote; cmd appops set fish.wonder.tvremote RUN_ANY_IN_BACKGROUND allow
 setsid sh -c 'P=fish.wonder.tvremote; F=/data/local/tmp/herbcast.watch; echo $$ > $F; n=0; w=10; up() { if cat /proc/net/tcp > /dev/null 2>&1; then cat /proc/net/tcp /proc/net/tcp6 2> /dev/null | grep
 settings put global stay_on_while_plugged_in 7; settings put global wifi_sleep_policy 2
 echo ok
-dumpsys window | grep mCurrentFocus
 dumpsys window | grep mCurrentFocus
 dumpsys window | grep mCurrentFocus
 dumpsys window | grep mCurrentFocus
@@ -17,18 +16,17 @@ dumpsys window | grep mCurrentFocus
 dumpsys window | grep mCurrentFocus
 am start -n fish.wonder.tvremote/.PlayerActivity --es channel pee5b4bb4eea37fc9 2>&1
 dumpsys window | grep mCurrentFocus
+echo ok
 dumpsys window | grep mCurrentFocus
 dumpsys window | grep mCurrentFocus
-dumpsys window | grep mCurrentFocus
-dumpsys window | grep mCurrentFocus
+echo ok
 am start -n fish.wonder.tvremote/.PlayerActivity --es channel aje 2>&1
 dumpsys window | grep mCurrentFocus
-echo ok
 dumpsys window | grep mCurrentFocus
 dumpsys window | grep mCurrentFocus
-echo ok
+dumpsys window | grep mCurrentFocus
 am start -n fish.wonder.tvremote/.PlayerActivity --es channel dw 2>&1
 dumpsys window | grep mCurrentFocus
-dumpsys window | grep mCurrentFocus
+echo ok
 dumpsys window | grep mCurrentFocus
 dumpsys window | grep mCurrentFocus
