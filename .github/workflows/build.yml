@@ -130,7 +130,8 @@ jobs:
           printf '{"code":29,"name":"5.9.2","file":"Herbcast-5.9.2.apk","sha256":"%s"}\n' "$SHA256" > deploy/latest.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add deploy/Herbcast-5.9.2.apk deploy/latest.json
+          git add -f deploy/Herbcast-5.9.2.apk
+          git add deploy/latest.json
           if git diff --cached --quiet; then
             echo "Updater files already match this build."
           else
