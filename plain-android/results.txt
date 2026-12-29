@@ -9,7 +9,7 @@ PASS the remote moves around Live
 PASS a playlist can be added from the phone
 PASS Sport + Wildlife fills from it
 FAIL choosing a channel opens the player  ScreenActivity
-FAIL the test stream really plays: a picture, and it moves  (0.5286284722222222, 0.0)
+FAIL the test stream really plays: a picture, and it moves  (0.5285590277777777, 0.0)
 PASS Back returns to the TV screen
 PASS the TV screen is still there after a channel
 FAIL a built-in free channel plays over the internet  none of the ones tried
