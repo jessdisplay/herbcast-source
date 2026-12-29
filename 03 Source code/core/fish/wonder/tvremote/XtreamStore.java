@@ -79,4 +79,30 @@ final class XtreamStore {
         JSONArray a = load(dir).optJSONArray("channels");
         return a == null ? new JSONArray() : a;
     }
+    /** Provider channels grouped by the provider's live-TV category. URLs remain in this encrypted store. */
+    static JSONArray groups(File dir) throws IOException, JSONException {
+        JSONObject saved = load(dir);
+        JSONArray channels = saved.optJSONArray("channels"), categories = saved.optJSONArray("categories");
+        JSONArray out = new JSONArray();
+        if (channels == null || channels.length() == 0) return out;
+        java.util.LinkedHashMap<String, JSONObject> groups = new java.util.LinkedHashMap<>();
+        if (categories != null) for (int i = 0; i < categories.length(); i++) {
+            JSONObject c = categories.getJSONObject(i);
+            String id = c.optString("id");
+            groups.put(id, new JSONObject().put("name", c.optString("name", "Live TV")).put("items", new JSONArray()));
+        }
+        for (int i = 0; i < channels.length(); i++) {
+            JSONObject channel = new JSONObject(channels.getJSONObject(i).toString());
+            String id = channel.optString("note");
+            JSONObject group = groups.get(id);
+            if (group == null) {
+                group = new JSONObject().put("name", channel.optString("categoryName", "Live TV")).put("items", new JSONArray());
+                groups.put(id, group);
+            }
+            group.getJSONArray("items").put(channel);
+        }
+        for (JSONObject group : groups.values()) if (group.getJSONArray("items").length() > 0) out.put(group);
+        return out;
+    }
+
 }
