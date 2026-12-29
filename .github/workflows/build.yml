@@ -119,6 +119,10 @@ jobs:
           GITHUB_REF_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            echo "Skipping stale build; a newer source commit is on this branch."
+            exit 0
+          fi
           mkdir -p deploy
           cp app/Herbcast.apk deploy/Herbcast-5.9.2.apk
           SHA256="$(sha256sum deploy/Herbcast-5.9.2.apk | cut -d ' ' -f 1)"
