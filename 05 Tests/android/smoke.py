@@ -29,15 +29,27 @@ def shot(name):
         if b[:4] == b"\x89PNG":
             p.write_bytes(b); return Image.open(p).convert("RGB")
         time.sleep(2)
-    raise SystemExit("no picture from the TV")
+    raise RuntimeError("no picture from the TV")
 def lit(im):
     """The share of the screen, without its top edge, that is not near black."""
     w, h = im.size; s = im.crop((0, h // 20, w, h)).resize((320, 180)).convert("L"); return sum(p > 40 for p in s.getdata()) / (320 * 180)
 key = lambda k, wait=1.0: (sh("input keyevent " + str(k)), time.sleep(wait))
 UP, DOWN, LEFT, RIGHT, OK, BACK = 19, 20, 21, 22, 23, 4
-def install(apk):
-    if "TIMEOUT" in adb("push", apk, "/data/local/tmp/h.apk", t=120): return "TIMEOUT push"
-    return sh("pm install -r -g /data/local/tmp/h.apk", 200)
+asked = []
+def install(apk, name):
+    """Installs, and answers Google Play Protect the way a person with the remote would."""
+    adb("push", apk, "/data/local/tmp/h.apk", t=120); got = []
+    t = threading.Thread(target=lambda: got.append(sh("pm install -r -g /data/local/tmp/h.apk", 240)), daemon=True); t.start()
+    while t.is_alive():
+        t.join(6)
+        if not t.is_alive(): break
+        sh("uiautomator dump /sdcard/u.xml", 30); x = sh("cat /sdcard/u.xml", 20)
+        for want in ("INSTALL ANYWAY", "More details", "MORE DETAILS"):
+            m = re.search(r'text="' + want + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x, re.I)
+            if m:
+                if name not in asked: asked.append(name); shot("0-play-protect-" + name)
+                a, b, c, d = map(int, m.groups()); sh(f"input tap {(a + c) // 2} {(b + d) // 2}"); break
+    return got[0] if got else "TIMEOUT"
 def launch(): sh(f"am force-stop {APP}"); sh(f"am start -n {APP}/.MainActivity")
 def page_errors(): return [l for l in adb("logcat", "-d", "-s", "chromium:*").splitlines() if "CONSOLE" in l and re.search(r"Uncaught|SyntaxError|TypeError|ReferenceError", l)]
 
@@ -67,33 +79,21 @@ def moving(name):
 
 print(sh("getprop ro.build.version.release").strip(), sh("getprop ro.product.model").strip(), sh("wm size").strip(), "| web view:", (re.search(r"Current WebView package[^\n]*", sh("dumpsys webviewupdate")) or [""])[0], flush=True)
 adb("root", t=30); time.sleep(3); adb("wait-for-device", t=60); sh("settings put global stay_on_while_plugged_in 3; svc power stayon true; input keyevent 82")
-# the household's TV has USB debugging allowed over its own network port; an emulator starts with that port closed
-sh("settings put global verifier_verify_adb_installs 0; settings put global package_verifier_enable 0; settings put global adb_enabled 1; settings put global development_settings_enabled 1")
-print("before", sh("getprop ro.adb.secure; getprop service.adb.tcp.port; (ss -ltn || netstat -ltn) 2>/dev/null | grep 5555").split(), adb("devices").split("\n")[1:3])
-print("tcpip", adb("tcpip", "5555", t=30).strip()); time.sleep(5); print("wait", adb("wait-for-device", t=60).strip(), adb("devices").split("\n")[1:3])
-print("after", sh("getprop service.adb.tcp.port; (ss -ltn || netstat -ltn) 2>/dev/null | grep 5555").split(), flush=True)
-adb("forward", "tcp:8377", "tcp:8377")
-def allow():
-    """Says yes when the TV asks about USB debugging, the way a person with the remote does."""
-    for _ in range(3):
-        phone({"do": "pair"}, wait=4); sh("uiautomator dump /sdcard/u.xml", 30); x = sh("cat /sdcard/u.xml")
-        for want in ("Always allow", "Allow", "ALLOW", "OK"):
-            m = re.search(r'text="' + want + r'[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
-            if m: a, b, c, d = map(int, m.groups()); sh(f"input tap {(a + c) // 2} {(b + d) // 2}"); time.sleep(1)
-        if phone(wait=3).get("phase") == "ready": return True
+# the household's TV has USB debugging allowed on its own network port; see bridge.py
+sys.path.insert(0, str(pathlib.Path(__file__).parent)); import bridge
+ran = []; bridge.start(5599, ran.append); print("bridge", adb("reverse", "tcp:5555", "tcp:5599").strip()); adb("forward", "tcp:8377", "tcp:8377")
 
 def to_screen(label):
     launch(); a = until(lambda: top() == "ScreenActivity" and "ScreenActivity", 60)
-    if not a and label == "new" and phone(wait=3).get("phase") in ("setup", "pairing"): shot("0-allow-question"); allow(); launch(); a = until(lambda: top() == "ScreenActivity" and "ScreenActivity", 40)
     if not a:
         print(label, "stopped at", top(), get("/hello")[:200], phone(wait=3)); shot(label + "-setup")
         sh(f"am start -n {APP}/.ScreenActivity"); a = until(lambda: top() == "ScreenActivity" and "ScreenActivity", 20)
     return a
 # ---- the version that broke
-print("old:", install(OLD).strip()[-120:]); adb("logcat", "-c"); to_screen("old"); time.sleep(20); im = shot("1-old-version"); e = page_errors()
+print("old:", install(OLD, "old").strip()[-120:]); adb("logcat", "-c"); to_screen("old"); time.sleep(20); im = shot("1-old-version"); e = page_errors()
 check("the old version shows the fault: its page has a script error", e, "no error found"); print("   ", (e or [""])[-1][-220:], "| lit", round(lit(im), 4))
 # ---- this build, over it
-r = install(NEW); check("installs over the old version, keeping its data", "Success" in r, r[-250:])
+r = install(NEW, "new"); print("    Play Protect asked for:", asked); check("installs over the old version, keeping its data", "Success" in r, r[-250:])
 v = re.search(r"versionCode=(\d+).*?\n?.*?versionName=(\S+)", sh(f"dumpsys package {APP}"), re.S); print("   now", v and v.groups())
 adb("logcat", "-c"); check("starts and opens the TV screen", to_screen("new"), top())
 ready = until(lambda: phone(wait=2).get("phase") == "ready", 40); check("the phone side reaches the TV (remote is ready)", ready, phone(wait=3))
@@ -134,4 +134,4 @@ crash = [l for l in adb("logcat", "-d").splitlines() if re.search(r"FATAL EXCEPT
 (OUT / "logcat.txt").write_text("\n".join(l for l in adb("logcat", "-d").splitlines() if re.search(r"TVRemote|chromium|AndroidRuntime|" + APP, l))[-200000:])
 import shutil; shutil.rmtree(www, ignore_errors=True)
 bad = [r for r in results if not r[0]]; (OUT / "results.txt").write_text("\n".join(("PASS " if o else "FAIL ") + w + ("" if o else "  " + n) for o, w, n in results) + "\n")
-print(f"{len(results) - len(bad)} passed, {len(bad)} failed"); sys.exit(1 if bad else 0)
+(OUT / "commands.txt").write_text("\n".join(ran)); print(f"{len(results) - len(bad)} passed, {len(bad)} failed"); sys.exit(1 if bad else 0)
