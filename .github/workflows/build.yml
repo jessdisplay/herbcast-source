@@ -47,7 +47,6 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-
   emulator-smoke:
     needs: build
     runs-on: ubuntu-24.04
@@ -73,3 +72,15 @@ jobs:
             sleep 12
             adb shell pidof fish.wonder.tvremote
             adb shell dumpsys activity activities | grep -E 'ResumedActivity|topResumedActivity' | grep 'fish.wonder.tvremote'
+            mkdir -p emulator-results
+            adb exec-out screencap -p > emulator-results/herbcast-home.png
+            adb logcat -d -t 5000 > emulator-results/logcat.txt
+
+      - name: Upload emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Herbcast-emulator-evidence
+          path: emulator-results/
+          if-no-files-found: ignore
+          retention-days: 7
