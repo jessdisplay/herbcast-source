@@ -1,0 +1,17 @@
+PASS the old version shows the fault: its page has a script error
+PASS installs over the old version, keeping its data
+PASS starts and opens the TV screen
+FAIL the phone side reaches the TV (remote is ready)  {'phase': 'switch', 'on': True, 'pkg': '', 'opening': '', 'error': '', 'why': '', 'home': False, 'app': '', 'channel': '', 'tuning': '', 'lists': 0, 'checked': True, 'muted': False, 'level': 0.3333333333333333, 'feed': 2, 'asking': '', 'guide': 0, 'recs': 0, 'recording': [], 'sleepAt': 0, 'live': Fa
+PASS the app hands out its channel list
+PASS Home is not black
+PASS Live shows its channels
+PASS the remote moves around Live
+PASS a playlist can be added from the phone
+PASS Sport + Wildlife fills from it
+FAIL choosing a channel opens the player  ScreenActivity
+FAIL the test stream really plays: a picture, and it moves  (0.5286284722222222, 0.0)
+PASS Back returns to the TV screen
+PASS the TV screen is still there after a channel
+FAIL a built-in free channel plays over the internet  none of the ones tried
+PASS no script errors on the TV page
+PASS no crashes
