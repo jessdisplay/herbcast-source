@@ -13,6 +13,7 @@ The adapter uses the common Xtream Codes-compatible `player_api.php` interface:
 - Load live categories with `action=get_live_categories`.
 - Load live channels with `action=get_live_streams`.
 - Group channels by provider category and add them to Herbcast's existing channel catalogue.
+- Build a **Top Picks** row from recognisable premium sports and movie networks (including Fox Sports and Showtime), de-duplicating SD/HD/FHD/4K variants and preferring the highest available quality.
 - Play the provider stream from the TV's player.
 
 Provider details and credential-bearing stream URLs are encrypted at rest using an AES-GCM key held by Android Keystore. Removing the provider deletes the encrypted data and its Keystore key. The phone's `/channels.json` response receives only the non-secret channel metadata and a `provider` marker, never the stream URL. Provider stream errors are logged without dumping the URL.
