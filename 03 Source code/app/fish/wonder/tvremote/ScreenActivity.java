@@ -22,7 +22,7 @@ public final class ScreenActivity extends Activity {
     private static final String PAGE = "http://127.0.0.1:" + Web.PORT + "/tv.html";
     private final Handler clock = new Handler();
     private WebView web;
-    private boolean broken, pressed;
+    private boolean broken, pressed, resumedOnce;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -147,8 +147,10 @@ public final class ScreenActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        // Provider setup runs as a separate TV activity. Refresh the channel feed when it closes.
-        if (web != null) web.reload();
+        // onCreate() has already started the first load. Only reload when returning
+        // from the separate provider-setup activity, not during initial startup.
+        if (resumedOnce && web != null) web.reload();
+        resumedOnce = true;
     }
 
     @Override protected void onStop() {
