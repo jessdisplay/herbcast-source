@@ -1,0 +1,13 @@
+PASS 5.9.4 (31) updated itself to 5.10
+PASS 5.9.4: the phone remote came back by itself
+PASS 5.9.4: Home is on the TV after the update
+PASS 5.9.4: Live shows its channels after the update
+PASS 5.9.1 (28) updated itself to 5.10
+PASS 5.9.1: the phone remote came back by itself
+PASS 5.9.1: Home is on the TV after the update
+PASS 5.9.1: Live shows its channels after the update
+PASS 5.9.6 (33) updated itself to 5.10
+PASS 5.9.6: the phone remote came back by itself
+PASS 5.9.6: Home is on the TV after the update
+PASS 5.9.6: Live shows its channels after the update
+PASS live channels play today
