@@ -1,0 +1,41 @@
+name: Test the automatic update
+on:
+  push:
+    branches: [test/auto-update]
+permissions:
+  contents: write
+jobs:
+  channels:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 "05 Tests/android/channels_up.py" "03 Source code/assets/channels.json"
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the published older versions
+        run: |
+          mkdir app; git fetch -q --depth 1 origin feature/xtream-provider-support
+          for v in 5.9.4 5.9.6; do git show FETCH_HEAD:deploy/Herbcast-$v.apk > app/$v.apk; done
+          curl -sfL -o app/5.9.1.apk https://raw.githubusercontent.com/jessdisplay/bloom-phone-test/tv-remote/Herbcast-5.9.1.apk
+      - run: pip install --break-system-packages -q websockets pillow
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: python3 "05 Tests/android/autoupdate.py" results app/5.9.4.apk:open app/5.9.1.apk:home app/5.9.6.apk:home
+      - if: always()
+        run: |
+          [ -d results ] || exit 0
+          D="$RUNNER_TEMP/ev"; git clone -q --depth 1 -b test-evidence "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$D"
+          rm -rf "$D/auto-update"; cp -r results "$D/auto-update"; cd "$D"; git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -A; git commit -qm "Test evidence: automatic update"; git push -q origin test-evidence
