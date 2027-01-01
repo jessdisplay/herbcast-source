@@ -10,3 +10,4 @@ out/
 *.class
 __pycache__/
 05 Tests/*.out
+rubescast-ios/RubesCast/Assets.xcassets/AppIcon.appiconset/icon.png

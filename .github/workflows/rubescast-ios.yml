@@ -1,0 +1,63 @@
+name: RubesCast iPhone app
+on:
+  push: { branches: [rubescast-ios], paths: ['rubescast-ios/**', '.github/workflows/rubescast-ios.yml'] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: rubescast-ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Newest Xcode, and the icon from the live app
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -1)"; xcodebuild -version
+          I=RubesCast/Assets.xcassets/AppIcon.appiconset
+          curl -fsS https://herbcast-fish.higgsfield.app/app/icon-512.png -o i.png
+          sips -s format jpeg -s formatOptions 100 -z 1024 1024 i.png --out i.jpg; sips -s format png i.jpg --out $I/icon.png; rm i.*
+      - name: Build for iPhone
+        run: |
+          set -o pipefail
+          xcodebuild -project RubesCast.xcodeproj -scheme RubesCast -configuration Release -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: [^U]|BUILD" || true
+          test -d dd/Build/Products/Release-iphoneos/RubesCast.app
+          plutil -p dd/Build/Products/Release-iphoneos/RubesCast.app/Info.plist | grep -E "AppBound|higgsfield|Camera|Identifier|Version"
+          mkdir -p Payload out && cp -r dd/Build/Products/Release-iphoneos/RubesCast.app Payload/ && zip -qr out/RubesCast-1.0-unsigned.ipa Payload
+      - name: Open it on a pretend iPhone
+        run: |
+          xcodebuild -project RubesCast.xcodeproj -scheme RubesCast -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ds CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error:|BUILD"
+          U=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[(k,x) for k,v in d.items() if 'iOS' in k for x in v if 'Pro' in x['name'] and 'iPhone' in x['name']];print(sorted(c,key=lambda a:a[0])[-1][1]['udid'])")
+          xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null; xcrun simctl install $U ds/Build/Products/Debug-iphonesimulator/RubesCast.app
+          xcrun simctl launch $U au.displayau.rubescast; sleep 35; xcrun simctl io $U screenshot out/1-open.png
+          xcrun simctl terminate $U au.displayau.rubescast; xcrun simctl launch $U au.displayau.rubescast; sleep 12; xcrun simctl io $U screenshot out/2-again.png
+          xcrun simctl spawn $U launchctl list | grep rubescast || echo "APP NOT RUNNING"
+          sips -Z 900 out/*.png >/dev/null
+      - name: Keep the results
+        if: always()
+        run: |
+          mkdir -p out; cp build.log out/ 2>/dev/null || true; cd out; git init -q -b rubescast-ios-build; git config user.name build; git config user.email build@users.noreply.github.com; git add -A; git commit -qm "Build ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" rubescast-ios-build
+  testflight:
+    # sends it to Apple. Waits until the four Apple keys are in this repo's secrets
+    needs: build
+    runs-on: macos-latest
+    timeout-minutes: 40
+    env:
+      KEY: ${{ secrets.ASC_KEY_P8 }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+    defaults: { run: { working-directory: rubescast-ios } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sign and send to TestFlight
+        run: |
+          [ -n "$KEY" ] && [ -n "$KEY_ID" ] && [ -n "$ISSUER" ] && [ -n "$TEAM" ] || { echo "No Apple keys yet, so nothing was sent."; exit 0; }
+          set -eo pipefail
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -1)"
+          curl -fsS https://herbcast-fish.higgsfield.app/app/icon-512.png -o i.png; sips -s format jpeg -s formatOptions 100 -z 1024 1024 i.png --out i.jpg; sips -s format png i.jpg --out RubesCast/Assets.xcassets/AppIcon.appiconset/icon.png; rm i.*
+          umask 077; P="$RUNNER_TEMP/AuthKey.p8"; printf '%s' "$KEY" > "$P"; trap 'rm -f "$P"' EXIT
+          A=(-allowProvisioningUpdates -authenticationKeyPath "$P" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          xcodebuild -project RubesCast.xcodeproj -scheme RubesCast -configuration Release -destination 'generic/platform=iOS' -archivePath a.xcarchive DEVELOPMENT_TEAM="$TEAM" CURRENT_PROJECT_VERSION=${{ github.run_number }} "${A[@]}" archive | tail -5
+          printf '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>teamID</key><string>%s</string></dict></plist>' "$TEAM" > e.plist
+          xcodebuild -exportArchive -archivePath a.xcarchive -exportOptionsPlist e.plist -exportPath x "${A[@]}" | tail -5
