@@ -1,4 +1,5 @@
 import ARKit
+import Photos
 import UIKit
 import WebKit
 
@@ -76,6 +77,19 @@ final class MainViewController: UIViewController, WKNavigationDelegate, WKUIDele
         case "burst":
             depth.burst(count: min(ask["n"] as? Int ?? 12, 30), every: ask["every"] as? Int ?? 4,
                         pictures: min(ask["pics"] as? Int ?? 3, 8)) { replyHandler($0, $0 == nil ? "no depth" : nil) }
+        case "photo":
+            // a catch photo, straight into Apple Photos
+            guard let text = ask["jpg"] as? String, let jpg = Data(base64Encoded: text) else { return replyHandler(nil, "no photo") }
+            PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
+                guard status == .authorized || status == .limited else {
+                    return DispatchQueue.main.async { replyHandler(nil, "photos off") }
+                }
+                PHPhotoLibrary.shared().performChanges({
+                    PHAssetCreationRequest.forAsset().addResource(with: .photo, data: jpg, options: nil)
+                }, completionHandler: { ok, _ in
+                    DispatchQueue.main.async { replyHandler(ok ? true : nil, ok ? nil : "not saved") }
+                })
+            }
         default:
             replyHandler(nil, "unknown")
         }
